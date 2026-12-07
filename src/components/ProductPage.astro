@@ -1,50 +1,60 @@
 ---
-// The page for an instrument in development (LIMINAL, DUNGEON CRAWLER,
-// LIGHT SEEKER), built from src/data/products.ts and dressed in its own realm.
+// The page for each plug-in (VACANCY, LIGHT SEEKER, DUNGEON CRAWLER), built
+// from src/data/products.ts and dressed in its own realm. Whether it says
+// "Coming soon" or "Available now" (with a Buy button) comes from its
+// `onSale` flag in src/config/store.ts.
 import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SignupForm from './SignupForm.astro';
 import ProductCard from './ProductCard.astro';
+import Faq from './Faq.astro';
+import BuyButton from './store/BuyButton.astro';
 import { SITE } from '../config/site';
-import { PRODUCTS, type ProductDetail } from '../data/products';
+import { STORE } from '../config/store';
+import { PRODUCTS, statusOf, type ProductDetail } from '../data/products';
 
 interface Props { product: ProductDetail }
 const { product: p } = Astro.props;
-// The first shot is the hero; the last is the interface; the rest are scenes.
-const [hero, ...rest] = p.gallery;
-const ui = rest[rest.length - 1];
-const scenes = rest.slice(0, -1);
+const { hero, scenes, interfaces } = p.gallery;
+const status = statusOf(p);
 const others = PRODUCTS.filter((o) => o.slug !== p.slug);
+const url = new URL(`/${p.slug}`, SITE.url).href;
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   name: p.name,
   applicationCategory: 'MultimediaApplication',
-  applicationSubCategory: `Audio plugin (${p.kind.toLowerCase()}, AU and VST3)`,
-  operatingSystem: 'macOS 10.15 or later',
+  applicationSubCategory: `Audio plug-in (${p.kind.toLowerCase()}, AU and VST3)`,
+  operatingSystem: 'macOS 10.15 or later; Windows 10 or later',
   description: p.summary,
-  url: new URL(`/${p.slug}`, SITE.url).href,
+  url,
+  image: new URL(`/og/${p.slug}.jpg`, SITE.url).href,
   publisher: { '@type': 'Organization', name: SITE.name, legalName: SITE.legalName, url: SITE.url },
+  ...(status.onSale && {
+    offers: { '@type': 'Offer', price: String(STORE.products[p.storeKey].price), priceCurrency: STORE.currency, url },
+  }),
 };
 ---
-<BaseLayout title={p.name} description={`${p.name}: ${p.summary}`} realm={p.realm} schema={schema}>
+<BaseLayout title={p.name} description={`${p.name}: ${p.summary}`} realm={p.realm} schema={schema} ogImage={`/og/${p.slug}.jpg`}>
   <section class="pp-hero" aria-labelledby="pp-title">
     <div class="pp-hero__image" style={`view-transition-name: product-${p.slug}`}>
-      <Picture src={hero.image} formats={['avif', 'webp']} fallbackFormat="webp" widths={[800, 1280, 1920]} sizes="100vw" alt={hero.alt} loading="eager" fetchpriority="high" />
+      <Picture src={hero.image} formats={['avif', 'webp']} fallbackFormat="webp" widths={[800, 1280, 1920].filter((w) => w <= hero.image.width)} sizes="100vw" alt={hero.alt} loading="eager" fetchpriority="high" />
     </div>
     <div class="pp-hero__text wrap-wide">
-      <p class="eyebrow">Instrument {p.number} · {p.kind} · {p.formats}</p>
+      <p class="eyebrow">{p.kind} · {p.formats}</p>
       <h1 id="pp-title" class="pp-name">{p.name}</h1>
       <p class="pp-tagline">{p.tagline}</p>
       <p class="lede">{p.lede}</p>
       <div class="pp-status">
-        <span class="pp-status__badge">{p.status}</span>
-        <a class="btn btn--primary" href="#notify">Hear when it’s ready</a>
+        <span class="pp-status__badge">{status.label} · {status.platforms}</span>
+        {status.onSale
+          ? <BuyButton product={p.storeKey} />
+          : <a class="btn btn--primary" href="#notify">Get notified at launch</a>}
       </div>
     </div>
   </section>
 
-  <section class="pp-intro wrap-wide reveal" aria-labelledby="intro-title">
+<section class="pp-intro wrap-wide reveal" aria-labelledby="intro-title">
     <div class="pp-intro__text">
       <h2 id="intro-title">{p.intro.title}</h2>
       {p.intro.paras.map((t) => <p>{t}</p>)}
@@ -54,14 +64,12 @@ const schema = {
     </dl>
   </section>
 
-  {p.editions && (
-    <section class="pp-editions wrap-wide reveal" aria-labelledby="editions-title">
-      <h2 id="editions-title" class="pp-h2">The instrument and its effect</h2>
-      <div class="pp-editions__grid">
-        {p.editions.map((e) => <article class="pp-edition"><h3>{e.name}</h3><p>{e.body}</p></article>)}
-      </div>
-    </section>
-  )}
+  <section class="pp-editions wrap-wide reveal" aria-labelledby="editions-title">
+    <h2 id="editions-title" class="pp-h2">The instrument and its effect</h2>
+    <div class="pp-editions__grid">
+      {p.editions.map((e) => <article class="pp-edition"><h3>{e.name}</h3><p>{e.body}</p></article>)}
+    </div>
+  </section>
 
   <section class="pp-gallery wrap-wide reveal" aria-labelledby="gallery-title">
     <h2 id="gallery-title" class="pp-h2">Inside {p.name}</h2>
@@ -73,10 +81,14 @@ const schema = {
         </figure>
       ))}
     </div>
-    <figure class="pp-gallery__ui">
-      <Picture src={ui.image} formats={['avif', 'webp']} fallbackFormat="webp" widths={[480, 960]} sizes="(min-width: 64rem) 960px, 100vw" alt={ui.alt} loading="lazy" />
-      <figcaption>{ui.caption}</figcaption>
-    </figure>
+    <div class="pp-gallery__ui">
+      {interfaces.map((u) => (
+        <figure>
+          <Picture src={u.image} formats={['avif', 'webp']} fallbackFormat="webp" widths={[480, 960, 1440].filter((w) => w <= u.image.width)} sizes="(min-width: 64rem) 50vw, 100vw" alt={u.alt} loading="lazy" />
+          <figcaption>{u.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
   </section>
 
   <section class="pp-worlds wrap-wide reveal" aria-labelledby="worlds-title">
@@ -106,6 +118,25 @@ const schema = {
     </section>
   )}
 
+  {p.spotlight && (
+    <section class="pp-spotlight wrap-wide reveal" aria-labelledby="spotlight-title">
+      <div class="pp-head">
+        <h2 id="spotlight-title" class="pp-h2">{p.spotlight.title}</h2>
+        <p class="muted">{p.spotlight.lede}</p>
+      </div>
+      <div class="pp-spotlight__body">
+        <figure class="pp-spotlight__image">
+          <Picture src={p.spotlight.image.image} formats={['avif', 'webp']} fallbackFormat="webp" widths={[430, 860].filter((w) => w <= p.spotlight!.image.image.width)} sizes="(min-width: 64rem) 430px, 100vw" alt={p.spotlight.image.alt} loading="lazy" />
+          <figcaption>{p.spotlight.image.caption}</figcaption>
+        </figure>
+        <dl class="pp-spotlight__points">
+          {p.spotlight.points.map((x) => <div><dt>{x.name}</dt><dd>{x.body}</dd></div>)}
+        </dl>
+      </div>
+      {p.spotlight.footer && <p class="muted pp-spotlight__footer">{p.spotlight.footer}</p>}
+    </section>
+  )}
+
   <section class="pp-features wrap-wide reveal" aria-labelledby="features-title">
     <h2 id="features-title" class="pp-h2">What it does</h2>
     <ul class="pp-features__grid" role="list">
@@ -116,15 +147,21 @@ const schema = {
   <section class="pp-specs wrap-wide reveal" aria-labelledby="specs-title">
     <h2 id="specs-title" class="pp-h2">Requirements</h2>
     <dl class="pp-req">{p.requirements.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-    <p class="muted pp-note">In development. Specifications may change before release.</p>
+    <p class="muted pp-note">Finished and signed for Mac. The Windows version is in progress.</p>
   </section>
 
-  <section id="notify" class="pp-notify wrap reveal" aria-label="Get notified">
-    <SignupForm id={`${p.slug}-signup`} heading={`Hear when ${p.name} is ready.`} text="One short letter when it opens. No spam, and you can leave at any time." />
+  <section class="pp-faq wrap reveal" aria-labelledby="faq-title">
+    <h2 id="faq-title" class="pp-h2">Questions</h2>
+    <Faq items={p.faq} />
+    <p class="muted pp-note">More answers on the <a href="/support">support page</a>.</p>
+  </section>
+
+  <section id="notify" class="pp-notify wrap reveal" aria-label="Get notified at launch">
+    <SignupForm id={`${p.slug}-signup`} heading={`Get notified when ${p.name} is out.`} text="One short email when it comes out for Mac and Windows. No spam, and you can leave at any time." checked={[p.slug]} />
   </section>
 
   <section class="pp-more wrap-wide" aria-labelledby="more-title">
-    <h2 id="more-title" class="pp-h2">Other worlds</h2>
+    <h2 id="more-title" class="pp-h2">More from Windward</h2>
     <div class="pp-more__grid">{others.map((o) => <ProductCard product={o} />)}</div>
   </section>
 </BaseLayout>
@@ -144,11 +181,11 @@ const schema = {
   .pp-hero__text > :not(.eyebrow) { max-width: 40rem; }
   .pp-name { font-size: min(var(--step-6), 10vw); letter-spacing: 0.03em; line-height: 0.95; }
   .pp-tagline { font-family: var(--font-display); font-variation-settings: var(--display-variation); font-size: var(--step-2); font-style: italic; }
-  :global([data-realm='liminal']) .pp-tagline { font-style: normal; font-weight: 400; }
+  :global([data-realm='vacancy']) .pp-tagline { font-style: normal; font-weight: 400; }
   .pp-hero .lede { color: var(--ink); }
   .pp-status { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-s); margin-top: var(--space-2xs); }
   .pp-status__badge { font-family: var(--font-mono); font-size: var(--step--2); letter-spacing: 0.14em; text-transform: uppercase; padding: 0.55em 0.9em; border: 1px solid var(--line-strong); background: var(--scrim); }
-  :global([data-realm='liminal']) .pp-status__badge::before { content: ''; display: inline-block; width: 0.55em; height: 0.55em; margin-right: 0.6em; border-radius: 50%; background: var(--accent-2); vertical-align: 0.05em; }
+  :global([data-realm='vacancy']) .pp-status__badge::before { content: ''; display: inline-block; width: 0.55em; height: 0.55em; margin-right: 0.6em; border-radius: 50%; background: var(--accent-2); vertical-align: 0.05em; }
 
   .pp-h2 { font-size: var(--step-3); margin-bottom: var(--space-m); }
   .pp-head { display: grid; gap: var(--space-2xs); margin-bottom: var(--space-l); max-width: 44rem; }
@@ -171,8 +208,8 @@ const schema = {
 
   .pp-gallery { padding-block: var(--space-2xl); }
   .pp-gallery__grid { display: grid; gap: var(--space-m); align-items: start; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
-  /* The interface capture at its own size, never upscaled */
-  .pp-gallery__ui { margin: var(--space-xl) auto 0 !important; max-width: 60rem; }
+  /* The plug-ins' own windows, side by side, never upscaled */
+  .pp-gallery__ui { margin-top: var(--space-xl); display: grid; gap: var(--space-m); align-items: start; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); }
   .pp-gallery figure { margin: 0; display: grid; gap: var(--space-2xs); }
   .pp-gallery :global(picture), .pp-gallery :global(img) { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
   .pp-gallery figcaption { font-size: var(--step--1); color: var(--ink-muted); }
@@ -194,7 +231,20 @@ const schema = {
   .pp-extra .pp-h2 { margin-bottom: 0; }
   .pp-chips { list-style: none; padding: 0; margin: var(--space-s) 0 0; display: flex; flex-wrap: wrap; gap: var(--space-2xs); }
   .pp-chips li { padding: 0.35em 0.8em; border: 1px solid var(--line-strong); font-size: var(--step--1); }
-  :global([data-realm='liminal']) .pp-chips li { font-family: var(--font-mono); font-size: var(--step--2); letter-spacing: 0.08em; text-transform: uppercase; }
+  :global([data-realm='vacancy']) .pp-chips li { font-family: var(--font-mono); font-size: var(--step--2); letter-spacing: 0.08em; text-transform: uppercase; }
+
+  .pp-spotlight { padding-block: var(--space-2xl); }
+  .pp-spotlight__body { display: grid; gap: var(--space-xl); align-items: start; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+  .pp-spotlight__image { margin: 0; display: grid; gap: var(--space-2xs); max-width: 430px; }
+  .pp-spotlight__image :global(img) { display: block; width: 100%; height: auto; border: 1px solid var(--line-strong); }
+  .pp-spotlight__image figcaption { font-size: var(--step--1); color: var(--ink-muted); }
+  .pp-spotlight__points { margin: 0; display: grid; gap: var(--space-s); }
+  .pp-spotlight__points div { border-top: 1px solid var(--line-strong); padding-top: var(--space-xs); display: grid; gap: var(--space-3xs); }
+  .pp-spotlight__points dt { font-size: var(--step-1); font-family: var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; }
+  .pp-spotlight__points dd { margin: 0; color: var(--ink-muted); font-size: var(--step--1); }
+  .pp-spotlight__footer { margin-top: var(--space-l); max-width: 60rem; font-size: var(--step--1); }
+
+  .pp-faq { padding-block: var(--space-xl); }
 
   .pp-features { padding-block: var(--space-2xl); }
   .pp-features__grid { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-l) var(--space-xl); grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }

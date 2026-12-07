@@ -127,8 +127,8 @@ a:hover { color: var(--link-hover); text-decoration-thickness: 2px; }
 }
 [data-realm='scifi'] .btn--primary { background-image: none; }
 
-/* Product identities: LIMINAL square like signage; DUNGEON CRAWLER engraved */
-[data-realm='liminal'] .btn { border-radius: 0; }
+/* Product identities: VACANCY square like signage; DUNGEON CRAWLER engraved */
+[data-realm='vacancy'] .btn { border-radius: 0; }
 [data-realm='dungeon'] .btn { border-radius: 0; }
 [data-realm='radiant'] .btn { border-radius: 2px; }
 

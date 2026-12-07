@@ -3,46 +3,51 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Faq from '../components/Faq.astro';
 import { SITE } from '../config/site';
-import { REQUIREMENTS } from '../data/worldbuilder';
+import { LINEUP } from '../data/products';
+import { STORE } from '../config/store';
 
-const req = REQUIREMENTS.slice(0, 4).map(([k, v]) => `<li><strong>${k}:</strong> ${v}</li>`).join('');
+const names = LINEUP.map((p) => p.name);
+const list = `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+const req = LINEUP[0].requirements.slice(0, 3).map(([k, v]) => `<li><strong>${k}:</strong> ${v}</li>`).join('');
 
 // TODO(copy): confirm every answer before launch. Installation steps follow
-// the plugin's install notes; activation, offline activation and refunds
-// depend on how Moonbase is set up.
-const sections = [
+// the plug-ins' own install notes (one signed installer per product, both
+// plug-ins listed under Windward Audio); activation, offline activation and
+// refunds depend on how Moonbase is set up.
+const allSections = [
   {
     id: 'installation',
     title: 'Installation',
     items: [
-      ['How do I install WORLDBUILDER?', '<p>Sign in to <a href="/account">your account</a>, download the installer for macOS and run it. It installs the Audio Unit and VST3 versions for Apple Silicon and Intel Macs. Quit Logic Pro or GarageBand before you install. (TODO: confirm installer steps for the signed release.)</p>'],
-      ['How do I open it in Logic Pro?', '<p>Create a Software Instrument track and choose <strong>AU Instruments → Windward Audio → WORLDBUILDER</strong> in the Instrument slot. If Logic marks it as failed, open <strong>Settings → Plug-in Manager</strong>, select it and click <strong>Reset &amp; Rescan Selection</strong>.</p>'],
-      ['How do I open it in GarageBand?', '<p>In <strong>Settings → Audio/MIDI</strong>, make sure Audio Units are on. Create a Software Instrument track, open Smart Controls (B) → Plug-ins → Instrument slot, and choose <strong>AU Instruments → Windward Audio → WORLDBUILDER</strong>. Press play: it plays along with your song, no MIDI needed.</p>'],
-      ['I see sliders instead of the WORLDBUILDER window.', '<p>In the plug-in window’s view menu, switch from <strong>Controls</strong> to <strong>Editor</strong>.</p>'],
-      ['How do I uninstall it?', '<p>Delete <code>WORLDBUILDER.component</code> from <code>~/Library/Audio/Plug-Ins/Components</code> and <code>WORLDBUILDER.vst3</code> from <code>~/Library/Audio/Plug-Ins/VST3</code>. (TODO: confirm paths, or point to an uninstaller.)</p>'],
+      ['How do I install a plug-in on a Mac?', `<p>Quit Logic Pro, GarageBand and any other music apps. Double-click the installer (for example <strong>VACANCY Installer.pkg</strong>) and follow the steps. It installs both plug-ins, the instrument and its FX, as Audio Unit and VST3 for Apple Silicon and Intel Macs. Open your music app: they are listed under <strong>Windward Audio</strong>.</p>`],
+      ['How do I open the instrument in Logic Pro?', '<p>Create a Software Instrument track and choose <strong>AU Instruments → Windward Audio →</strong> the plug-in in the Instrument slot. If Logic marks it as failed, open <strong>Settings → Plug-in Manager</strong>, select it and click <strong>Reset &amp; Rescan Selection</strong>.</p>'],
+      ['How do I use the FX on a track in Logic Pro?', '<p>Click an empty Audio FX slot on the track and choose <strong>Audio Units → Windward Audio →</strong> the FX version (for example <strong>DUNGEON CRAWLER FX</strong>).</p>'],
+      ['How do I open them in GarageBand?', '<p>For the instrument, create a Software Instrument track, open Smart Controls (B) → Plug-ins → the instrument slot, and choose <strong>Audio Units → Windward Audio →</strong> the plug-in. For the FX, select any track and choose an empty Audio Effect slot in the same Plug-ins area. Double-click the slot to open the window.</p>'],
+      ['I see sliders instead of the plug-in’s window.', '<p>In the plug-in window’s view menu, switch from <strong>Controls</strong> to <strong>Editor</strong>.</p>'],
+      ['How do I uninstall it?', '<p>The Read Me that comes with the installer explains how, step by step.</p>'],
     ],
   },
   {
     id: 'activation',
     title: 'Activation',
     items: [
-      ['How do I activate my licence?', '<p>Open WORLDBUILDER, choose <strong>Activate</strong>, and sign in with the account you bought it with, or paste your licence key. Your key is also in <a href="/account">your account</a>. (TODO: confirm once Moonbase licensing is set up.)</p>'],
+      ['How do I activate my licence?', '<p>Open the plug-in, choose <strong>Activate</strong>, and sign in with the account you bought it with, or paste your licence key. Your key is also in <a href="/account">your account</a>. (TODO: confirm once Moonbase licensing is set up.)</p>'],
       ['How many computers can I use it on?', '<p>TODO: the number of activations per licence.</p>'],
-      ['How do I move my licence to a new Mac?', '<p>Deactivate it on the old Mac first, from inside the plugin or from <a href="/account">your account</a>, then activate on the new one. (TODO: confirm.)</p>'],
+      ['How do I move my licence to a new computer?', '<p>Deactivate it on the old computer first, from inside the plug-in or from <a href="/account">your account</a>, then activate on the new one. (TODO: confirm.)</p>'],
     ],
   },
   {
     id: 'offline',
     title: 'Offline activation',
     items: [
-      ['My studio computer is offline. Can I still activate?', '<p>Yes. In WORLDBUILDER choose <strong>Activate offline</strong> to save an activation request file, carry it to a computer with internet, upload it in <a href="/account">your account</a>, and bring the licence file back. (TODO: confirm the exact steps with Moonbase’s offline activation.)</p>'],
+      ['My studio computer is offline. Can I still activate?', '<p>Yes. In the plug-in choose <strong>Activate offline</strong> to save an activation request file, carry it to a computer with internet, upload it in <a href="/account">your account</a>, and bring the licence file back. (TODO: confirm the exact steps with Moonbase’s offline activation.)</p>'],
     ],
   },
   {
     id: 'refunds',
     title: 'Refunds',
     items: [
-      ['Can I get a refund?', '<p>Yes. Ask within 14 days of your purchase for a full refund, no questions asked. The details are in our <a href="/legal/refunds">refund policy</a>. There is also a free Lite version, so you can try WORLDBUILDER in your own projects before you buy.</p>'],
+      ['Can I get a refund?', '<p>Yes. Ask within 14 days of your purchase for a full refund, no questions asked. The details are in our <a href="/legal/refunds">refund policy</a>.</p>'],
       ['How do I ask for a refund?', `<p>Email us at <span class="nowrap">${SITE.supportEmail}</span> with your order number.</p>`],
     ],
   },
@@ -50,11 +55,14 @@ const sections = [
     id: 'requirements',
     title: 'System requirements',
     items: [
-      ['What do I need to run WORLDBUILDER?', `<ul>${req}</ul><p>The full list is on the <a href="/worldbuilder#req-title">WORLDBUILDER page</a>.</p>`],
-      ['Is there a Windows version?', '<p>Not yet. Our instruments are macOS only for now.</p>'],
+      ['What do I need to run them?', `<p>${list} have the same requirements:</p><ul>${req}</ul><p>Each product page lists them in full.</p>`],
+      ['Is there a Windows version?', '<p>It’s on its way: all three plug-ins are coming to Windows 10 and 11 (64-bit) as VST3. <a href="/#notify">Join the launch list</a> to hear when.</p>'],
     ],
   },
 ] as const;
+// Activation answers only make sense once licences exist: they appear when
+// the store is switched on (STORE.enabled in src/config/store.ts).
+const sections = allSections.filter((x) => STORE.enabled || !['activation', 'offline'].includes(x.id));
 ---
 <BaseLayout
   title="Support"
@@ -87,7 +95,7 @@ const sections = [
       <p>Email us at</p>
       {/* TODO(email): the real support address, set in src/config/site.ts */}
       <p class="contact__email"><a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail.split('@')[0]}@<wbr />{SITE.supportEmail.split('@')[1]}</a></p>
-      <p class="muted">Please include your Mac model, macOS version, your DAW and its version, and what happened. A screenshot helps.</p>
+      <p class="muted">Please include your computer, its operating system and version, your DAW and its version, and what happened. A screenshot helps.</p>
       <h3 class="contact__sub">Business details</h3>
       <p class="muted">{SITE.name} is a business name of {SITE.legalName}, {SITE.location}.{SITE.mailingAddress && <><br />{SITE.mailingAddress}</>}</p>
       <p class="muted"><a href="/legal/refunds">Refund policy</a> · <a href="/legal/privacy">Privacy</a> · <a href="/legal/terms">Terms</a></p>

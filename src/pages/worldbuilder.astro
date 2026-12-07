@@ -1,5 +1,7 @@
 ---
 // WORLDBUILDER: the sci-fi realm, with fantasy touches for the fantasy Places.
+// In development: no price and no store buttons until it is ready (the
+// three plug-ins come first). Its store entry is in src/config/store.ts.
 // This is the one page where WORLDBUILDER's pixel art appears (the tiny planet,
 // pixel corner accents, screenshots). Nav, footer and body type stay house style.
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -9,9 +11,6 @@ import AudioPlayer from '../components/AudioPlayer.astro';
 import ScreenshotFrame from '../components/ScreenshotFrame.astro';
 import Ornament from '../components/Ornament.astro';
 import Faq from '../components/Faq.astro';
-import BuyButton from '../components/store/BuyButton.astro';
-import AddToCartButton from '../components/store/AddToCartButton.astro';
-import DownloadLiteButton from '../components/store/DownloadLiteButton.astro';
 import poster from '../assets/art/threshold.webp';
 // The plugin's own captures at their native pixel size (it draws at 2x), as
 // lossless WebP. CSS scales them up with crisp pixels (.px-shot).
@@ -19,17 +18,15 @@ import shotWorld from '../assets/screens/worldbuilder-world-1x.webp';
 import shotPatterns from '../assets/screens/worldbuilder-patterns-1x.webp';
 import shotArrange from '../assets/screens/worldbuilder-arrange-1x.webp';
 import { SITE } from '../config/site';
-import { STORE, formatPrice } from '../config/store';
 import {
-  PLACES, PLACE_COUNT, GROUP_LABEL, FEATURES, REQUIREMENTS, FAQ, TRAILER, LITE_INCLUDES, FULL_INCLUDES, type Group,
+  PLACES, PLACE_COUNT, GROUP_LABEL, FEATURES, REQUIREMENTS, FAQ, TRAILER, FULL_INCLUDES, type Group,
 } from '../data/worldbuilder';
 
-const wb = STORE.products.worldbuilder;
 const WORLD_ALT = 'The WORLDBUILDER window in its fantasy mood: world controls on the left, the Living Globe with a castle and village on a tiny planet in the middle, the environment and the active Places on the right, Place cards below.';
 const groups = Object.keys(GROUP_LABEL) as Group[];
 const countIn = (g: Group) => PLACES.filter((p) => p.group === g).length;
 
-const description = `WORLDBUILDER: ${PLACE_COUNT} Places to score, from castles and taverns to spaceports and nebulae, playing in your song's key and tempo. AU and VST3 for macOS.`;
+const description = `WORLDBUILDER (in development): ${PLACE_COUNT} Places to score, from castles and taverns to spaceports and nebulae, playing in your song's key and tempo. AU and VST3 for macOS.`;
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
@@ -39,13 +36,8 @@ const schema = {
   operatingSystem: 'macOS 10.15 or later',
   description,
   url: new URL('/worldbuilder', SITE.url).href,
-  image: new URL('/og/default.jpg', SITE.url).href,
+  image: new URL('/og/home.jpg', SITE.url).href,
   publisher: { '@type': 'Organization', name: SITE.name, legalName: SITE.legalName, url: SITE.url },
-  // TODO(price): keep in step with src/config/store.ts
-  offers: [
-    { '@type': 'Offer', name: 'WORLDBUILDER', price: String(wb.introPrice), priceCurrency: 'USD', url: new URL('/worldbuilder#pricing', SITE.url).href },
-    { '@type': 'Offer', name: 'WORLDBUILDER Lite', price: '0', priceCurrency: 'USD', url: new URL('/worldbuilder#pricing', SITE.url).href },
-  ],
 };
 ---
 <BaseLayout title="WORLDBUILDER" description={description} realm="scifi" schema={schema}>
@@ -54,18 +46,15 @@ const schema = {
     <div class="wb-hero__text">
       <div class="wb-hero__mark">
         <TinyPlanet size={72} class="wb-hero__planet" />
-        <p class="eyebrow">Instrument 01 · AU / VST3 · macOS</p>
+        <p class="eyebrow">Scoring instrument · AU / VST3</p>
       </div>
       <h1 id="wb-title" class="wb-hero__name">WORLDBUILDER</h1>
       {/* TODO(copy): hero line */}
       <p class="lede">A scoring instrument for composers who build worlds. {PLACE_COUNT} Places, from castles and taverns to spaceports and nebulae, playing in your song’s key and tempo.</p>
-      <p class="wb-price">
-        <span class="wb-price__now">{formatPrice(wb.introPrice)}</span>
-        <span class="wb-price__was">introductory price, then {formatPrice(wb.price)}</span>
-      </p>
+      <p class="wb-stage"><span class="wb-stage__badge">In development</span> <span class="muted">It comes after VACANCY, LIGHT SEEKER and DUNGEON CRAWLER.</span></p>
       <div class="wb-ctas">
-        <BuyButton />
-        <DownloadLiteButton />
+        <a class="btn btn--primary" href="/#notify">Get notified at launch</a>
+        <a class="btn" href="/products">The plug-ins out first</a>
       </div>
     </div>
     <div class="wb-hero__media">
@@ -172,26 +161,15 @@ const schema = {
       </dl>
     </div>
 
-    <div id="pricing" class="wb-pricing" aria-labelledby="pricing-title">
-      <h2 id="pricing-title" class="wb-h2-sm">Pricing</h2>
+    <div id="editions" class="wb-pricing" aria-labelledby="editions-title">
+      <h2 id="editions-title" class="wb-h2-sm">What it will include</h2>
       <div class="wb-plans">
         <article class="plan plan--full px-corners">
           <h3>WORLDBUILDER</h3>
-          <p class="plan__price"><span>{formatPrice(wb.introPrice)}</span></p>
-          {/* TODO(price): the date the introductory price ends */}
-          <p class="plan__note">Introductory price. The regular price will be {formatPrice(wb.price)}.</p>
           <ul role="list">{FULL_INCLUDES.map((x) => <li>{x}</li>)}</ul>
-          <div class="plan__ctas"><BuyButton showPrice={false} /><AddToCartButton /></div>
-        </article>
-        <article class="plan">
-          <h3>WORLDBUILDER Lite</h3>
-          <p class="plan__price"><span>Free</span></p>
-          <p class="plan__note">Try it in your own projects</p>
-          <ul role="list">{LITE_INCLUDES.map((x) => <li>{x}</li>)}</ul>
-          <div class="plan__ctas"><DownloadLiteButton /></div>
         </article>
       </div>
-      <p class="wb-note">Prices in US dollars. Sales tax, where it applies, is shown before you pay. No subscription. See the <a href="/legal/refunds">refund policy</a>.</p>
+      <p class="wb-note">In development: editions, features and requirements may change before release.</p>
     </div>
   </section>
 
@@ -207,8 +185,8 @@ const schema = {
     <TinyPlanet size={96} />
     <h2 id="final-title">Where will you go first?</h2>
     <div class="wb-ctas wb-ctas--center">
-      <BuyButton />
-      <DownloadLiteButton />
+      <a class="btn btn--primary" href="/#notify">Get notified at launch</a>
+      <a class="btn" href="/products">See the plug-ins</a>
     </div>
   </section>
 </BaseLayout>
@@ -256,9 +234,8 @@ const schema = {
   /* Sized to its column, so the name always fits beside the screenshot. */
   .wb-hero__name { font-size: min(var(--step-6), 10.6vw); letter-spacing: 0.02em; line-height: 0.95; }
   @supports (font-size: 1cqi) { .wb-hero__name { font-size: min(var(--step-6), 11.8cqi); } }
-  .wb-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.6em; }
-  .wb-price__now { font-family: var(--font-display); font-size: var(--step-3); font-weight: 300; }
-  .wb-price__was { font-size: var(--step--1); color: var(--ink-muted); }
+  .wb-stage { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.6em; font-size: var(--step--1); }
+  .wb-stage__badge { font-family: var(--font-mono); font-size: var(--step--2); letter-spacing: 0.14em; text-transform: uppercase; padding: 0.45em 0.8em; border: 1px solid var(--line-strong); color: var(--accent-text); }
   .wb-ctas { display: flex; flex-wrap: wrap; gap: var(--space-s); }
   .wb-ctas--center { justify-content: center; }
 

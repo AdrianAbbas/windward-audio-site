@@ -29,7 +29,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
     <nav class="site-nav" id={menuId} aria-label={label}>
       <ul class="site-nav__list" role="list">
         {NAV.map((item) => (
-          <li><a href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a></li>
+          <li><a href={item.href} aria-current={path === item.href ? 'page' : (item.also as readonly string[]).includes(path) ? 'true' : undefined}>{item.label}</a></li>
         ))}
       </ul>
       <a class="site-nav__account" href="/account" aria-current={path === '/account' ? 'page' : undefined}>Account</a>
@@ -83,7 +83,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
     transition: border-color var(--dur-quick) var(--ease-out), color var(--dur-quick) var(--ease-out);
   }
   .site-nav a:hover { border-bottom-color: var(--ink); }
-  .site-nav a[aria-current='page'] { border-bottom-color: var(--accent); }
+  .site-nav a[aria-current] { border-bottom-color: var(--accent); }
   .site-nav__account {
     padding: 0.45em 1em !important; border: 1px solid var(--line-strong) !important; border-radius: 1px;
   }

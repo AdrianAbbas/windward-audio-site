@@ -182,8 +182,8 @@
    Each later instrument brings its own weather into the house, the way
    WORLDBUILDER brings pixel art: only on its own page and cards. */
 
-/* LIMINAL: fluorescent light in an empty building. Institutional, signage-like. */
-[data-realm='liminal'] {
+/* VACANCY: fluorescent light in an empty building. Institutional, signage-like. */
+[data-realm='vacancy'] {
   color-scheme: light;
   --bg: #e6ece8;
   --bg-deep: #d7dfda;

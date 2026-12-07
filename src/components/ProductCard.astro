@@ -3,12 +3,13 @@
 // the card morphs its art into the product page's hero: motion.ts names the
 // art (data-vt) at the moment of navigation, so only that card morphs.
 import { Picture } from 'astro:assets';
-import type { Product } from '../data/products';
+import { statusOf, type Product } from '../data/products';
 
 /** row: the card is laid out as a row (art beside text) from 48rem, as on the home page. */
 interface Props { product: Product; headingLevel?: 2 | 3; eager?: boolean; row?: boolean }
 const { product: p, headingLevel = 3, eager = false, row = false } = Astro.props;
 const H = `h${headingLevel}` as 'h2' | 'h3';
+const status = statusOf(p);
 // The frame is 16:10 and the art is cropped to fill it (object-fit: cover), so
 // wide art is drawn wider than the card. Ask for a source wide enough for that.
 const img = p.card.image;
@@ -25,11 +26,11 @@ const widths = [480, 720, 960, 1200, 1440].filter((w) => w <= img.width);
     ) : <Picture src={p.card.image} formats={['avif', 'webp']} fallbackFormat="webp" widths={widths} sizes={sizes} alt={p.card.alt} loading={eager ? 'eager' : 'lazy'} />}
   </div>
   <div class="pcard__body">
-    <p class="pcard__meta"><span>{p.number}</span> · {p.kind}</p>
+    <p class="pcard__meta">{p.kind} · {p.formats}</p>
     <H class="pcard__name"><a href={`/${p.slug}`}>{p.name}</a></H>
     <p class="pcard__tagline">{p.tagline}</p>
     <p class="pcard__summary">{p.summary}</p>
-    <p class:list={['pcard__status', { 'pcard__status--live': p.available }]}>{p.status}</p>
+    <p class:list={['pcard__status', { 'pcard__status--live': status.onSale }]}>{status.label}{!p.stage && <> · {status.platforms}</>}</p>
   </div>
 </article>
 

@@ -1,0 +1,26 @@
+---
+// Where the launch-list sign-up lands without JavaScript (the provider
+// redirects here; see src/config/signup.ts). Not indexed.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { LINEUP } from '../data/products';
+---
+<BaseLayout title="You’re on the list" description="Thanks for joining the Windward Audio launch list." realm="house" noindex>
+  <section class="thanks wrap" aria-labelledby="thanks-title">
+    <p class="eyebrow">Launch list</p>
+    <h1 id="thanks-title">You’re on the list.</h1>
+    <p class="lede">Thank you. We’ll send you one email when VACANCY, LIGHT SEEKER and DUNGEON CRAWLER come out for Mac and Windows.</p>
+    <p class="muted">Changed your mind? Write to us and we’ll take you off. See the <a href="/legal/privacy">privacy policy</a>.</p>
+    <p><a class="btn btn--primary" href="/">Back to the home page</a></p>
+  </section>
+  <section class="thanks-more wrap-wide" aria-label="The plug-ins">
+    <div class="thanks-more__grid">{LINEUP.map((p) => <ProductCard product={p} headingLevel={2} />)}</div>
+  </section>
+</BaseLayout>
+
+<style>
+  .thanks { padding-block: var(--space-3xl) var(--space-xl); display: grid; gap: var(--space-s); justify-items: start; }
+  .thanks h1 { font-size: var(--step-5); }
+  .thanks-more { padding-block: var(--space-l) var(--space-3xl); }
+  .thanks-more__grid { display: grid; gap: var(--space-m); grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+</style>

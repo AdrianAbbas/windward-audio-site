@@ -19,18 +19,18 @@ export const SITE = {
   ],
 } as const;
 
-// house/fantasy/scifi/threshold are the site's realms; liminal/dungeon/radiant are
-// product identities (LIMINAL, DUNGEON CRAWLER, LIGHT SEEKER) used on their own pages.
-export type Realm = 'house' | 'fantasy' | 'scifi' | 'threshold' | 'liminal' | 'dungeon' | 'radiant';
+// house/fantasy/scifi/threshold are the site's realms; vacancy/dungeon/radiant are
+// product identities (VACANCY, DUNGEON CRAWLER, LIGHT SEEKER) used on their own pages.
+export type Realm = 'house' | 'fantasy' | 'scifi' | 'threshold' | 'vacancy' | 'dungeon' | 'radiant';
 
 /** A background's tone: picks the logo's -for-light or -for-dark files. */
 export type Tone = 'light' | 'dark';
 
+// "Plug-ins" stays highlighted on every product page (`also`).
 export const NAV = [
-  { label: 'Worldbuilder', href: '/worldbuilder' },
-  { label: 'Products', href: '/products' },
-  { label: 'About', href: '/about' },
-  { label: 'Support', href: '/support' },
+  { label: 'Plug-ins', href: '/products', also: ['/vacancy', '/light-seeker', '/dungeon-crawler', '/worldbuilder'] },
+  { label: 'About', href: '/about', also: [] },
+  { label: 'Support', href: '/support', also: [] },
 ] as const;
 
 export const LEGAL_NAV = [

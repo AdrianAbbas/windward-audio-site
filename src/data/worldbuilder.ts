@@ -115,23 +115,16 @@ export const REQUIREMENTS = [
   ['Formats', 'Audio Unit (AU) and VST3, plus a standalone app'],
   ['Hosts', 'Logic Pro and GarageBand (tested), and other AU or VST3 hosts'],
   ['Memory', 'About 40 MB, shared by every instance'],
-  ['Disk space', 'TODO: confirm installed size'],
-  ['Activation', 'Licence key from your account'],
 ] as const;
 
-// TODO(copy): what Lite includes. Nothing in the plugin defines a Lite edition yet.
-export const LITE_INCLUDES = ['A selection of Places (TODO: confirm which)', 'Pattern editor and arrangement', 'Render to WAV and MIDI export', 'Upgrade to the full version at any time'];
 export const FULL_INCLUDES = ['All 26 Places, each with six instruments and three Characters', 'Instrument mode: all 156 instruments, one per track', 'Pattern editor, arrangement timeline and Auto-arrange', 'Seamless loops, stems and stingers', 'Locations, Journeys, Score Intensity, Drama and Inspire', '24 factory scenes and seven planet types'];
 
 // TODO(copy): FAQ answers to confirm.
 export const FAQ = [
   ['Do I need to know how to compose to use it?', 'No. Add a Place or load a scene and press play in your DAW: it plays in your song’s key and tempo. Score Intensity and Inspire shape it further. If you do write music, the pattern editor and timeline give you full control.'],
   ['Can I use the music in commercial projects?', 'Yes. Music you make with WORLDBUILDER is yours to use in films, games, TV and other commercial work. See the EULA for the details.'],
-  ['Does it work in my DAW?', 'WORLDBUILDER runs as an AU and VST3 plugin on macOS, on Apple Silicon and Intel Macs. It is tested in Logic Pro and GarageBand.'],
-  ['Is there a Windows version?', 'Not yet. WORLDBUILDER is macOS only for now.'],
-  ['What is the difference between Lite and the full version?', 'Lite is free and includes a selection of Places. The full version unlocks all 26 Places and every feature. You can upgrade from Lite at any time.'],
-  ['How does activation work?', 'You receive a licence key when you buy or download. Activate once in the plugin. Offline activation is available for studio computers without internet.'],
-  ['Can I get a refund?', 'Yes, within 14 days of purchase, no questions asked. See the refund policy for the details.'],
+  ['Does it work in my DAW?', 'WORLDBUILDER is being built as an AU and VST3 plug-in for macOS, on Apple Silicon and Intel Macs, and tested in Logic Pro and GarageBand.'],
+  ['When will it be ready?', 'WORLDBUILDER is still in development, and it comes after VACANCY, LIGHT SEEKER and DUNGEON CRAWLER. Join the launch list on the home page to hear when it is out.'],
 ] as const;
 
 // TODO(video): the trailer's YouTube ID (the part after watch?v=). While empty,

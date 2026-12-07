@@ -81,13 +81,13 @@
 /* House (main pages) and WORLDBUILDER: a flat ground. The painted art
    carries the atmosphere; nothing floats behind the text. */
 
-/* LIMINAL: a low band of haze that drifts, and an occasional fluorescent flicker */
-[data-realm='liminal'] > .ambient i:nth-child(1) {
+/* VACANCY: a low band of haze that drifts, and an occasional fluorescent flicker */
+[data-realm='vacancy'] > .ambient i:nth-child(1) {
   inset: 0 -20%;
   background: linear-gradient(0deg, rgb(255 255 255 / 0.35), transparent 30%);
   animation: fog 46s ease-in-out infinite alternate;
 }
-[data-realm='liminal'] > .ambient i:nth-child(3) {
+[data-realm='vacancy'] > .ambient i:nth-child(3) {
   background: rgb(240 255 248 / 0.6);
   opacity: 0;
   animation: flicker 11s linear infinite;

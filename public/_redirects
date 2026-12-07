@@ -1,0 +1,5 @@
+# Cloudflare Pages redirects (this file is read by Cloudflare, not served).
+# The product formerly at /liminal is VACANCY.
+/liminal       /vacancy  301
+/liminal/      /vacancy  301
+/liminal.html  /vacancy  301

@@ -1,20 +1,15 @@
 ---
+// Home: the three plug-ins first, each in its own realm. The hero names the
+// house and opens three doors (VACANCY, LIGHT SEEKER, DUNGEON CRAWLER); a band
+// per plug-in shows its window; then the launch list, and WORLDBUILDER as a
+// small teaser from the workshop.
+import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ThresholdHero from '../components/art/ThresholdHero.astro';
-import Ornament from '../components/Ornament.astro';
-import AudioPlayer from '../components/AudioPlayer.astro';
-import ScreenshotFrame from '../components/ScreenshotFrame.astro';
-// The capture at its native pixel size (the plugin draws at 2x), as lossless WebP
-// (31 KB, smaller than any lossy encode). Served as is; CSS scales it up crisply.
-import worldShot from '../assets/screens/worldbuilder-world-1x.webp';
-import ProductCard from '../components/ProductCard.astro';
-import { UPCOMING } from '../data/products';
 import SignupForm from '../components/SignupForm.astro';
-import DownloadLiteButton from '../components/store/DownloadLiteButton.astro';
+import { LINEUP, WORLDBUILDER_CARD, statusOf } from '../data/products';
 import { SITE } from '../config/site';
-import { STORE, formatPrice } from '../config/store';
+import worldShot from '../assets/screens/worldbuilder-world-1x.webp';
 
-const wb = STORE.products.worldbuilder;
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
@@ -25,134 +20,168 @@ const schema = {
   slogan: SITE.tagline,
   address: { '@type': 'PostalAddress', addressRegion: 'ON', addressCountry: 'CA' },
 };
+// Three short points per plug-in for its band: the first three features.
+const points = (i: number) => LINEUP[i].features.slice(0, 3).map((f) => f.title);
 ---
 <BaseLayout
   title={SITE.name}
-  description="Windward Audio makes macOS instrument plugins (AU and VST3) for film, TV and game composers. Each one is a doorway to a world that doesn't exist."
+  description="VACANCY, LIGHT SEEKER and DUNGEON CRAWLER: three instrument and effect plug-ins from Windward Audio, each a place that doesn't exist. AU and VST3, coming soon for Mac and Windows."
   realm="house"
-  overlayNav
   schema={schema}
+  ogImage="/og/home.jpg"
 >
-  <ThresholdHero label="Welcome">
-    <p class="eyebrow">Windward Audio</p>
-    <h1 class="hero-line">Instruments for <em>places that don’t exist.</em></h1>
-    {/* TODO(copy): hero sub-line */}
-    <p class="hero-sub">Instrument plugins for film, TV and game composers. AU and VST3 for&nbsp;macOS.</p>
-    <div class="hero-ctas">
-      <a class="btn btn--primary" href="/worldbuilder">Enter WORLDBUILDER</a>
-      <a class="btn" href="/worldbuilder#places">Hear the places</a>
-    </div>
-  </ThresholdHero>
-
-  <!-- Intro -->
-  <section class="intro wrap reveal" aria-labelledby="intro-title">
-    <p class="eyebrow">A small workshop</p>
-    <h2 id="intro-title">Music for the places in your story.</h2>
-    {/* TODO(copy): intro paragraphs */}
-    <div class="intro__text">
-      <p>A castle hall at the end of a long war. A tavern where the fire never quite goes out. A spaceport that hums at 3&nbsp;a.m. Every Windward instrument starts with a place like that, and everything in it is there to help you score it.</p>
-      <p>We’re a small, independent maker in Ontario, Canada. Our instruments run on macOS as AU and VST3 plugins, on Apple Silicon and Intel.</p>
-    </div>
-    <Ornament />
-  </section>
-
-  <!-- Featured: WORLDBUILDER -->
-  <section class="featured wrap-wide reveal" aria-labelledby="wb-title">
-    <div class="featured__visual">
-      <ScreenshotFrame><img class="featured__shot" src={worldShot.src} width={worldShot.width} height={worldShot.height} loading="lazy" decoding="async" alt="The WORLDBUILDER window: world controls on the left, the Living Globe with a castle and village on a tiny planet in the middle, the active Places on the right." /></ScreenshotFrame>
-    </div>
-    <div class="featured__text">
-      <p class="eyebrow">Our first world</p>
-      <h2 id="wb-title" class="featured__name">WORLDBUILDER</h2>
-      <p class="lede">A place to score, in your key and tempo.</p>
-      {/* TODO(copy): WORLDBUILDER summary */}
-      <p>26 Places, from castles and taverns to spaceports and nebulae, each a complete musical setting in your song’s key and tempo. Write patterns, arrange them on a timeline, and export seamless loops, stems and stingers ready for your game or picture.</p>
-      <ul class="featured__points" role="list">
-        <li>26 Places, each with six instruments and three Characters</li>
-        <li>Pattern editor, arrangement timeline and auto-arrange</li>
-        <li>Game-ready loops, stems and stingers</li>
-        <li>Score Intensity macro and an Inspire button for when you’re stuck</li>
-      </ul>
-      <div class="featured__demos">
-        {/* TODO(audio): real Place demos and names */}
-        <AudioPlayer compact src="/audio/placeholder-01.mp3" peaks="placeholder-01" title="Tavern demo (placeholder)" />
-        <AudioPlayer compact src="/audio/placeholder-03.mp3" peaks="placeholder-03" title="Nebula demo (placeholder)" />
-      </div>
-      <p class="featured__price">
-        {/* TODO(price): confirm prices in src/config/store.ts */}
-        <span>{formatPrice(wb.introPrice)} introductory price</span>
-        <span class="muted">(regular price {formatPrice(wb.price)}, in US dollars)</span>
-        <span class="muted">· free Lite version</span>
-      </p>
-      <div class="featured__ctas">
-        <a class="btn btn--primary" href="/worldbuilder">Discover WORLDBUILDER</a>
-        <DownloadLiteButton />
+  <section class="home-hero" aria-labelledby="hero-title">
+    <div class="home-hero__text wrap-wide">
+      <p class="eyebrow">Windward Audio · Coming soon for Mac and Windows</p>
+      <h1 id="hero-title" class="home-hero__line">Instruments for <em>places that don’t exist.</em></h1>
+      {/* TODO(copy): hero sub-line */}
+      <p class="home-hero__sub">Three new plug-ins, each an instrument and an effect. Play the place, or send your own tracks into it.</p>
+      <div class="home-hero__ctas">
+        <a class="btn btn--primary" href="#notify">Get notified at launch</a>
+        <a class="btn" href="/products">See the plug-ins</a>
       </div>
     </div>
+
+    <ul class="doors wrap-wide" role="list">
+      {LINEUP.map((p, i) => (
+        <li class="door" data-realm={p.realm}>
+          <div class="door__media" data-vt={`product-${p.slug}`} data-vt-href={`/${p.slug}`}>
+            <Picture src={p.card.image} formats={['avif', 'webp']} fallbackFormat="webp" widths={[400, 640, 960].filter((w) => w <= p.card.image.width)} sizes="(min-width: 56rem) 32vw, 40vw" alt={p.card.alt} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} />
+          </div>
+          <div class="door__body">
+            <h2 class="door__name"><a href={`/${p.slug}`}>{p.name}</a></h2>
+            <p class="door__hook">{p.tagline}</p>
+            <p class="door__meta">{p.kind}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
   </section>
 
-  <!-- More worlds coming -->
-  <section class="coming wrap-wide reveal" aria-labelledby="coming-title">
-    <div class="coming__head">
-      <p class="eyebrow">Next from Windward</p>
-      <h2 id="coming-title">More worlds are on their way.</h2>
-      {/* TODO(copy): intro to the upcoming instruments */}
-      <p class="muted">An empty building at night, a dark realm under a red moon, and its sunlit twin. Each is a world of its own, in the workshop now.</p>
-    </div>
-    <div class="coming__grid">
-      {UPCOMING.map((p) => <ProductCard product={p} row />)}
-    </div>
+  {LINEUP.map((p, i) => {
+    const status = statusOf(p);
+    const ui = p.gallery.interfaces[0];
+    return (
+      <section id={p.slug} class:list={['band', { 'band--flip': i % 2 === 1 }]} data-realm={p.realm} aria-labelledby={`${p.slug}-title`}>
+        <div class="band__inner wrap-wide reveal">
+          <figure class="band__media">
+            <Picture src={ui.image} formats={['avif', 'webp']} fallbackFormat="webp" widths={[480, 720, 960].filter((w) => w <= ui.image.width)} sizes="(min-width: 56rem) 50vw, 100vw" alt={ui.alt} loading="lazy" />
+          </figure>
+          <div class="band__text">
+            <p class="eyebrow">{p.kind} · {status.label} · {status.platforms}</p>
+            <h2 id={`${p.slug}-title`} class="band__name">{p.name}</h2>
+            <p class="band__hook">{p.tagline}</p>
+            <p class="band__summary">{p.summary}</p>
+            <ul class="band__points" role="list">
+              {points(i).map((t) => <li>{t}</li>)}
+              <li>{p.editions.map((e) => e.name).join(' and ')} in one download</li>
+            </ul>
+            <div class="band__ctas">
+              <a class="btn btn--primary" href={`/${p.slug}`}>Explore {p.name}</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  })}
+
+  <section id="notify" class="signup-section wrap reveal" aria-label="Get notified at launch">
+    <SignupForm id="home-signup" />
   </section>
 
-  <!-- Sign-up -->
-  <section class="signup-section wrap reveal" aria-label="Newsletter">
-    <SignupForm />
+  <section class="workshop wrap-wide reveal" aria-labelledby="workshop-title">
+    <div class="workshop__media">
+      <img class="workshop__shot" src={worldShot.src} width={worldShot.width} height={worldShot.height} loading="lazy" decoding="async" alt={WORLDBUILDER_CARD.card.alt} />
+    </div>
+    <div class="workshop__text">
+      <p class="eyebrow">In the workshop</p>
+      <h2 id="workshop-title" class="workshop__name">WORLDBUILDER</h2>
+      <p>{WORLDBUILDER_CARD.tagline} A scoring instrument with 26 Places, from castles and taverns to spaceports and nebulae. Still in development; it comes after these three.</p>
+      <p><a href="/worldbuilder">A look inside WORLDBUILDER</a></p>
+    </div>
   </section>
 </BaseLayout>
 
 <style>
-  .hero-line { font-size: var(--step-6); max-width: 15ch; line-height: 1.04; }
-  .hero-line em { font-style: italic; font-weight: 300; color: #f6e7c8; }
-  .hero-sub { font-size: var(--step-1); max-width: 40ch; opacity: 0.88; }
-  .hero-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-s); margin-top: var(--space-xs); }
-
-  .intro { padding-block: var(--space-3xl) var(--space-xl); text-align: center; display: grid; justify-items: center; gap: var(--space-m); }
-  .intro h2 { max-width: 18ch; }
-  .intro__text { display: grid; gap: var(--space-s); max-width: 58ch; color: var(--ink-muted); font-size: var(--step-1); line-height: 1.55; }
-  .intro :global(.ornament) { margin-block: var(--space-xl) 0; }
-
-  .featured {
-    display: grid; gap: var(--space-2xl); align-items: center;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
-    padding-block: var(--space-2xl);
+  /* ── Hero: the house line, then three doors ── */
+  .home-hero {
+    padding-block: clamp(2.5rem, 7svh, 5rem) var(--space-2xl);
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 0%, rgb(227 181 102 / 0.10), transparent 70%),
+      var(--bg);
   }
-  .featured__visual :global(.featured__shot), .featured__visual :global(img) { image-rendering: pixelated; }
-  .featured__text { display: grid; gap: var(--space-s); max-width: 36rem; }
-  .featured__name { font-size: var(--step-5); letter-spacing: 0.03em; }
-  .featured__text .lede { font-family: var(--font-display); font-style: italic; color: var(--ink); }
-  .featured__points { list-style: none; padding: 0; margin: var(--space-2xs) 0; display: grid; gap: var(--space-2xs); }
-  .featured__points li { display: flex; gap: 0.8em; align-items: baseline; }
-  /* Small square bullet: the one pixel accent allowed in a WORLDBUILDER section */
-  .featured__points li::before { content: ''; flex: none; width: 6px; height: 6px; background: var(--accent-2); translate: 0 -0.15em; }
-  .featured__demos { display: grid; gap: var(--space-xs); margin-block: var(--space-xs); }
-  .featured__price { display: flex; flex-wrap: wrap; gap: 0.4em; font-size: var(--step--1); }
-  .featured__price span:first-child { color: var(--accent-text); font-weight: 500; }
-  .featured__ctas { display: flex; flex-wrap: wrap; gap: var(--space-s); margin-top: var(--space-2xs); }
+  .home-hero__text { display: grid; justify-items: center; gap: var(--space-s); text-align: center; }
+  .home-hero__line { font-size: min(var(--step-6), 11vw); max-width: 16ch; line-height: 1.04; }
+  .home-hero__line em { font-style: italic; font-weight: 300; color: #f6e7c8; }
+  .home-hero__sub { font-size: var(--step-1); max-width: 44ch; color: var(--ink-muted); }
+  .home-hero__ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-s); margin-top: var(--space-2xs); }
 
-  .coming { padding-block: var(--space-3xl) var(--space-2xl); }
-  .coming__head { display: grid; gap: var(--space-xs); max-width: 40rem; margin-bottom: var(--space-xl); }
-  /* One instrument per row, art beside its words. */
-  .coming__grid { display: grid; gap: var(--space-l); }
-  @media (min-width: 48rem) {
-    .coming__grid :global(.pcard) { flex-direction: row; }
-    .coming__grid :global(.pcard__media) { flex: 0 0 46%; }
-    .coming__grid :global(.pcard__body) { align-content: center; padding: var(--space-l) var(--space-xl); }
+  .doors {
+    list-style: none; padding: 0; margin: var(--space-xl) auto 0;
+    display: grid; gap: var(--space-s);
+  }
+  .door {
+    position: relative; display: grid; grid-template-columns: 40% 1fr; align-items: stretch;
+    border: 1px solid var(--line-strong); overflow: hidden;
+  }
+  /* Phones: the art fills its column beside the words (never wider than it) */
+  .door__media { position: relative; min-width: 0; min-height: 7.5rem; overflow: hidden; background: var(--bg-deep); }
+  .door__media :global(picture) { position: absolute; inset: 0; }
+  .door__media :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .door__body { display: grid; align-content: center; gap: var(--space-3xs); padding: var(--space-s) var(--space-m); min-width: 0; }
+  .door__name { font-size: var(--step-1); letter-spacing: 0.04em; overflow-wrap: anywhere; }
+  .door__name a { color: inherit; text-decoration: none; }
+  /* The whole door is the link */
+  .door__name a::after { content: ''; position: absolute; inset: 0; }
+  .door:has(a:focus-visible) { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .door__name a:focus-visible { outline: none; }
+  .door:hover { border-color: var(--ink); }
+  .door__hook { font-size: var(--step--1); color: var(--ink-muted); }
+  .door__meta { font-family: var(--eyebrow-font); font-size: var(--step--2); letter-spacing: var(--eyebrow-tracking); text-transform: uppercase; color: var(--accent-text); }
+  @media (min-width: 56rem) {
+    .doors { grid-template-columns: repeat(3, 1fr); gap: var(--space-m); }
+    .door { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+    .door__media { aspect-ratio: 16 / 10; min-height: 0; }
+    .door__body { align-content: start; padding: var(--space-m); }
+    .door__name { font-size: var(--step-2); }
+    .door__hook { font-size: var(--step-0); }
   }
 
+  /* ── One band per plug-in, in its own realm ── */
+  .band { padding-block: var(--space-3xl); border-top: 1px solid var(--line); }
+  .band__inner { display: grid; gap: var(--space-xl); align-items: center; }
+  @media (min-width: 56rem) {
+    .band__inner { grid-template-columns: 1fr 1fr; gap: var(--space-2xl); }
+    .band--flip .band__media { order: 2; }
+  }
+  .band__media { margin: 0; }
+  .band__media :global(img) { display: block; width: 100%; height: auto; border: 1px solid var(--line-strong); box-shadow: 0 1.5rem 3rem -1.5rem rgb(0 0 0 / 0.45); }
+  .band__text { display: grid; gap: var(--space-s); max-width: 34rem; }
+  .band__name { font-size: min(var(--step-5), 11vw); letter-spacing: 0.03em; line-height: 1; overflow-wrap: anywhere; }
+  .band__hook { font-family: var(--font-display); font-size: var(--step-1); font-style: italic; }
+  [data-realm='vacancy'] .band__hook { font-style: normal; }
+  .band__summary { color: var(--ink-muted); }
+  .band__points { list-style: none; padding: 0; margin: var(--space-2xs) 0; display: grid; gap: var(--space-2xs); }
+  .band__points li { display: flex; gap: 0.8em; align-items: baseline; }
+  .band__points li::before { content: ''; flex: none; width: 0.5em; height: 1px; background: var(--accent-text); translate: 0 -0.3em; }
+  .band__ctas { display: flex; flex-wrap: wrap; gap: var(--space-s); margin-top: var(--space-2xs); }
+
+  /* ── Launch list ── */
   .signup-section {
-    margin-block: var(--space-xl) var(--space-3xl);
+    margin-block: var(--space-3xl) var(--space-2xl);
     padding: var(--space-xl) clamp(1.25rem, 4vw, 3rem);
-    border: 1px solid var(--line); border-radius: 2px;
+    border: 1px solid var(--line-strong); border-radius: 2px;
     background: var(--surface);
   }
+
+  /* ── WORLDBUILDER, small, from the workshop ── */
+  .workshop {
+    display: grid; gap: var(--space-l); align-items: center;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    padding-block: var(--space-xl) var(--space-3xl); max-width: min(100% - 2 * var(--gutter), 56rem);
+  }
+  .workshop__media { border: 1px solid var(--line); overflow: hidden; background: #0b0c18; aspect-ratio: 16 / 10; }
+  .workshop__shot { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; image-rendering: pixelated; }
+  .workshop__text { display: grid; gap: var(--space-xs); color: var(--ink-muted); }
+  .workshop__name { font-size: var(--step-2); letter-spacing: 0.03em; color: var(--ink); }
 </style>

@@ -1,56 +1,67 @@
 ---
-// All products, in the house realm. WORLDBUILDER now; the next worlds stay
-// unnamed until they are announced.
+// All products, in the house realm: the three plug-ins first, each in its own
+// realm, then WORLDBUILDER, in development.
+import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ProductCard from '../components/ProductCard.astro';
-import { UPCOMING } from '../data/products';
-import BuyButton from '../components/store/BuyButton.astro';
+import { LINEUP, WORLDBUILDER_CARD, statusOf } from '../data/products';
 import shotWorld from '../assets/screens/worldbuilder-world-1x.webp';
-import { STORE, formatPrice } from '../config/store';
 import { PLACE_COUNT } from '../data/worldbuilder';
-
-const wb = STORE.products.worldbuilder;
 ---
 <BaseLayout
-  title="Products"
-  description="Instrument plugins for macOS (AU and VST3) from Windward Audio: WORLDBUILDER, available now, and LIMINAL, DUNGEON CRAWLER and LIGHT SEEKER, coming in 2027."
+  title="Plug-ins"
+  description="VACANCY, LIGHT SEEKER and DUNGEON CRAWLER: three instrument and effect plug-ins (AU and VST3) from Windward Audio, coming soon for Mac and Windows."
   realm="house"
 >
   <header class="products-head wrap-wide">
-    <p class="eyebrow">Products</p>
+    <p class="eyebrow">Plug-ins</p>
     <h1>Every instrument is a place.</h1>
     {/* TODO(copy): products intro */}
-    <p class="lede">We make a few instruments, slowly, and each one opens onto a different world. All of them run on macOS as AU and VST3 plugins, on Apple Silicon and Intel.</p>
+    <p class="lede">Three worlds, each an instrument and an effect: play the place, or send your own tracks into it. Finished on the Mac (AU and VST3, Apple Silicon and Intel), with Windows on its way.</p>
   </header>
 
-  <section class="wrap-wide" aria-labelledby="available-title">
-    <h2 id="available-title" class="section-label">Available now</h2>
-    <article class="product">
+  <section class="wrap-wide lineup" aria-labelledby="lineup-title">
+    <h2 id="lineup-title" class="section-label">Coming soon · Mac and Windows</h2>
+    <div class="lineup__list">
+      {LINEUP.map((p, i) => {
+        const status = statusOf(p);
+        return (
+          <article class="product" data-realm={p.realm}>
+            <a class="product__media" href={`/${p.slug}`} tabindex="-1" aria-hidden="true" data-vt={`product-${p.slug}`} data-vt-href={`/${p.slug}`}>
+              <Picture src={p.card.image} formats={['avif', 'webp']} fallbackFormat="webp" widths={[480, 720, 960, 1440].filter((w) => w <= p.card.image.width)} sizes="(min-width: 48rem) 55vw, 100vw" alt="" loading={i === 0 ? 'eager' : 'lazy'} />
+            </a>
+            <div class="product__body">
+              <p class="product__meta">{p.kind} · {p.formats}</p>
+              <h3 class="product__name"><a href={`/${p.slug}`}>{p.name}</a></h3>
+              <p class="product__line">{p.tagline}</p>
+              <p class="muted">{p.summary}</p>
+              <p class="product__status">{status.label} · {status.platforms}</p>
+              <div class="product__ctas">
+                <a class="btn btn--primary" href={`/${p.slug}`}>Explore {p.name}</a>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <section class="wrap-wide workshop" aria-labelledby="workshop-title">
+    <h2 id="workshop-title" class="section-label">In development</h2>
+    <article class="product product--small">
       <a class="product__media" href="/worldbuilder" tabindex="-1" aria-hidden="true" data-vt="product-worldbuilder" data-vt-href="/worldbuilder">
         {/* The instrument's own window (native pixels, scaled up crisply). */}
-        <img src={shotWorld.src} width={shotWorld.width} height={shotWorld.height} alt="" loading="eager" decoding="async" />
+        <img class="product__pixel" src={shotWorld.src} width={shotWorld.width} height={shotWorld.height} alt="" loading="lazy" decoding="async" />
       </a>
       <div class="product__body">
-        <p class="product__meta">Instrument 01 · AU / VST3 · macOS</p>
+        <p class="product__meta">{WORLDBUILDER_CARD.kind} · In development</p>
         <h3 class="product__name"><a href="/worldbuilder">WORLDBUILDER</a></h3>
-        <p class="product__line">A place to score, in your key and tempo.</p>
-        <p class="muted">{PLACE_COUNT} Places, from castles and taverns to spaceports and nebulae, each an ensemble of six instruments that plays in your song’s key and tempo. Arrange cues, travel between Locations and export loops, stems and stingers for picture or games.</p>
-        <p class="product__price"><span>{formatPrice(wb.introPrice)}</span> introductory price, then {formatPrice(wb.price)} · free Lite version</p>
+        <p class="product__line">{WORLDBUILDER_CARD.tagline}</p>
+        <p class="muted">{PLACE_COUNT} Places, from castles and taverns to spaceports and nebulae, each an ensemble of six instruments that plays in your song’s key and tempo. Still in the workshop; it comes after the three above.</p>
         <div class="product__ctas">
-          <a class="btn btn--primary" href="/worldbuilder">Explore WORLDBUILDER</a>
-          <BuyButton product="worldbuilder" variant="secondary" />
+          <a class="btn" href="/worldbuilder">A look inside</a>
         </div>
       </div>
     </article>
-  </section>
-
-  <section class="wrap-wide coming" aria-labelledby="coming-title">
-    <h2 id="coming-title" class="section-label">In the workshop</h2>
-    {/* TODO(release): release dates and prices for each */}
-    <p class="muted coming__note">3 more worlds, in development now. Each page shows how far along it is.</p>
-    <div class="coming__grid">
-      {UPCOMING.map((p) => <ProductCard product={p} />)}
-    </div>
   </section>
 </BaseLayout>
 
@@ -69,19 +80,26 @@ const wb = STORE.products.worldbuilder;
     background: var(--surface); border: 1px solid var(--line);
   }
   .product__media { display: block; min-height: 18rem; overflow: hidden; background: #0b0c18; }
-  .product__media :global(picture), .product__media :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; image-rendering: pixelated; }
+  .product__media :global(picture), .product__media :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+  .product__media .product__pixel { image-rendering: pixelated; object-position: 50% 30%; }
   .product__body { display: grid; gap: var(--space-s); align-content: center; padding: var(--space-xl) clamp(1.25rem, 3vw, var(--space-xl)); min-width: 0; }
   .product__meta { font-size: var(--step--2); letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-text); }
   .product__name { font-size: min(var(--step-4), 9vw); letter-spacing: 0.03em; }
   .product__name a { color: inherit; text-decoration: none; }
   .product__name a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
   .product__line { font-family: var(--font-display); font-style: italic; font-size: var(--step-1); }
-  .product__price { font-size: var(--step--1); color: var(--ink-muted); }
-  .product__price span { color: var(--ink); font-weight: 600; }
+  .product__status { font-family: var(--font-mono); font-size: var(--step--2); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-text); }
   .product__ctas { display: flex; flex-wrap: wrap; gap: var(--space-s); margin-top: var(--space-2xs); }
 
-  .coming { padding-block: var(--space-2xl) var(--space-3xl); }
-  .coming .section-label { margin-bottom: var(--space-xs); }
-  .coming__note { margin-bottom: var(--space-l); }
-  .coming__grid { display: grid; gap: var(--space-m); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+  .lineup__list { display: grid; gap: var(--space-l); }
+  /* Each plug-in in its own realm: its colours, its type, its ground */
+  .lineup .product { background: var(--bg); color: var(--ink); border-color: var(--line-strong); }
+  @media (min-width: 48rem) {
+    .lineup .product { grid-template-columns: 55fr 45fr; }
+    .lineup .product:nth-child(even) .product__media { order: 2; }
+  }
+  .workshop { padding-block: var(--space-2xl) var(--space-3xl); }
+  .product--small { max-width: 56rem; }
+  .product--small .product__media { min-height: 14rem; }
+  .product--small .product__name { font-size: var(--step-3); }
 </style>

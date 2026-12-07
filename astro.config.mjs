@@ -14,7 +14,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       // Internal pages never go in the sitemap.
-      filter: (page) => !['/styleguide', '/404', '/account'].some((p) => page.includes(p)),
+      filter: (page) => !['/styleguide', '/404', '/account', '/thanks'].some((p) => page.includes(p)),
     }),
   ],
 });

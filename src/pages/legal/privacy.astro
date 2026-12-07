@@ -1,6 +1,7 @@
 ---
 import LegalPage from '../../components/LegalPage.astro';
 import { SITE } from '../../config/site';
+import { SIGNUP } from '../../config/signup';
 // TODO(legal): have a lawyer review this draft before launch. It describes how
 // the site is built today; update it when analytics, the newsletter provider
 // and Moonbase are connected (each has a TODO below).
@@ -12,7 +13,7 @@ const mail = `mailto:${SITE.supportEmail}?subject=Privacy%20request`;
   <h2>The short version</h2>
   <ul>
     <li>This website sets no cookies and runs no trackers, advertising or analytics.</li>
-    <li>We only ask for what we need: an email address to send news, and the details needed to sell you a licence.</li>
+    <li>We only ask for what we need: an email address (and the plug-ins you’re waiting for) to tell you when they come out, and the details needed to sell you a licence.</li>
     <li>We never sell or rent personal information.</li>
     <li>You can ask to see, correct or delete your information at any time.</li>
   </ul>
@@ -26,9 +27,10 @@ const mail = `mailto:${SITE.supportEmail}?subject=Privacy%20request`;
   <h3>When you play a trailer</h3>
   <p>Trailers come from YouTube’s privacy-enhanced service (youtube-nocookie.com), and nothing loads from YouTube until you press play. Once you do, Google receives data about that visit. See <a href="https://policies.google.com/privacy">Google’s privacy policy</a>.</p>
 
-  <h3>When you sign up for news</h3>
-  <p>We collect your email address, with your consent, to tell you about new instruments and updates. Every email has an unsubscribe link, and you can also withdraw consent by writing to us. We keep your address until you unsubscribe.</p>
-  {/* TODO(signup): name the newsletter provider, where it stores data, and link its policy. Sign-up is not connected yet, so nothing is collected today. */}
+  <h3>When you join the launch list</h3>
+  <p>When you press “Notify me”, we collect your email address and the plug-ins you ticked (if any), with your consent. We use them for one thing: to email you when those plug-ins come out, and occasionally about our other instruments. Knowing which plug-ins you ticked also tells us what people are waiting for.</p>
+  <p>The form is delivered by {SIGNUP.provider}, a form service that passes each sign-up to our company email inbox. {SIGNUP.provider} also receives technical data such as your IP address, which it uses to block spam. See <a href={SIGNUP.privacyUrl}>{SIGNUP.provider}’s privacy policy</a>. We keep your address in our inbox and launch list until you unsubscribe. Every email we send tells you how to unsubscribe, and you can also withdraw consent at any time by writing to us.</p>
+  {/* TODO(signup): when the list moves to an email-list service (see src/config/signup.ts), name it here, say where it stores data, and link its policy. */}
 
   <h3>When you buy, download Lite or use your account</h3>
   <p>Checkout, licence keys, downloads and customer accounts are handled by our store provider, Moonbase, and its payment processor. They collect your name, email address, billing country and payment details to complete the sale, prevent fraud and meet tax rules. We receive your name, email address, order details and licence status, but never your full card number. We keep order records for as long as the law requires for tax and accounting (in Canada, generally six years).</p>
@@ -38,7 +40,7 @@ const mail = `mailto:${SITE.supportEmail}?subject=Privacy%20request`;
   <p>We keep your message and email address so we can help you, and we delete support conversations once they are no longer needed, normally within two years.</p>
 
   <h2>Who we share it with</h2>
-  <p>Only with the service providers named above (Cloudflare, Moonbase and its payment processor, and our email provider) so that they can do their jobs for us, or where the law requires it. Some of them store data outside Canada, including in the United States, where it may be accessible to authorities under local law.</p>
+  <p>Only with the service providers named above (Cloudflare, {SIGNUP.provider}, Moonbase and its payment processor, and our email provider) so that they can do their jobs for us, or where the law requires it. Some of them store data outside Canada, including in the United States, where it may be accessible to authorities under local law.</p>
 
   <h2>Children</h2>
   <p>This website and our store are not directed at children under 13, and we don’t knowingly collect their personal information. If you believe a child has given us information, write to us and we will delete it. If you are under the age of majority where you live, please ask a parent or guardian before buying.</p>

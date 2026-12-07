@@ -6,8 +6,8 @@ import Ornament from '../components/Ornament.astro';
 import Atmosphere from '../components/art/Atmosphere.astro';
 import SignupForm from '../components/SignupForm.astro';
 
-// What our instruments are recorded from, across all four plugins' READMEs.
-const materials = ['Classical guitar', 'Violin', 'Kalimba', 'Piano', 'Banjo', 'Voice', 'Djembes', 'Analog synth', 'Effect pedals'];
+// What our instruments are recorded from, across the plug-ins' READMEs.
+const materials = ['Classical guitar', 'Violin', 'Kalimba', 'Piano', 'Banjo', 'Voice', 'Djembes', 'Analog synth', 'Studio effects'];
 ---
 <BaseLayout
   title="About"
@@ -29,7 +29,7 @@ const materials = ['Classical guitar', 'Violin', 'Kalimba', 'Piano', 'Banjo', 'V
     {/* TODO(copy): the real story, in your own words. Placeholder below. */}
     <div class="prose">
       <p class="dropcap">Windward Audio began with a simple wish: to score a place rather than a sound. Film, TV and game composers spend their days building worlds, and most instruments hand them a list of patches and leave the world-building to them. We wanted instruments that start with the world.</p>
-      <p>So each instrument we make is built around somewhere. WORLDBUILDER holds twenty-six Places, each a small ensemble in your key and tempo: a tavern with a fiddle and a lute, a spaceport humming at three in the morning. LIMINAL plays fragile instruments inside empty buildings. DUNGEON CRAWLER and LIGHT SEEKER are twin realms, one under a red moon and one in full sun, with an instrument for every place.</p>
+      <p>So each instrument we make is built around somewhere. VACANCY plays fragile instruments inside empty buildings at night. DUNGEON CRAWLER and LIGHT SEEKER are twin realms, one under a red moon and one in full sun, with an instrument for every place. Each comes as an instrument and as an effect, so your own tracks can go there too. And in the workshop, WORLDBUILDER is growing twenty-six Places to score in your key and tempo.</p>
       <p>We work slowly, on purpose. We would rather make a few instruments that feel lived in than many that feel the same.</p>
     </div>
   </section>
@@ -55,8 +55,8 @@ const materials = ['Classical guitar', 'Violin', 'Kalimba', 'Piano', 'Banjo', 'V
     <p class="eyebrow">Recorded by hand</p>
     <h2 id="hand-title">Our own sounds, played by hand.</h2>
     <div class="prose">
-      <p>Where our instruments play a recording, we almost always made it ourselves: a classical guitar played with the fingers and reshaped into a lute and an oud, a violin bowed, plucked and struck with the wood of the bow, a seventeen-tine kalimba recorded at three strengths, a piano, a banjo, two djembes, a voice, an analog synth. Even some of the reverbs are our own pedals, measured and rebuilt.</p>
-      <p>The one exception is credited: LIGHT SEEKER’s brass comes from VSCO 2 Community Edition by Versilian Studios, recordings released into the public domain. Everything else is played live by the instrument itself, so it can follow your key and tempo instead of repeating a fixed loop. And the recording continues.</p>
+      <p>Where our instruments play a recording, we almost always made it ourselves: a classical guitar played with the fingers and reshaped into a lute and an oud, a violin bowed, plucked and struck with the wood of the bow, a seventeen-tine kalimba recorded at three strengths, a piano, a banjo, two djembes, a voice, an analog synth. Even some of the reverbs are our own studio effects, measured and rebuilt.</p>
+      <p>The one exception: LIGHT SEEKER’s brass and woodwinds, and a soft, distant flute and clarinet in VACANCY, come from a free orchestral sample library released into the public domain, reshaped into each instrument’s own sound. Everything else is played by the instrument itself. And the recording continues.</p>
     </div>
     <ul class="materials" role="list" aria-label="Sounds we record">
       {materials.map((m) => <li>{m}</li>)}
@@ -68,7 +68,7 @@ const materials = ['Classical guitar', 'Violin', 'Kalimba', 'Piano', 'Banjo', 'V
 
   <section class="about-close wrap reveal" aria-label="Keep in touch">
     <div class="about-close__links">
-      <a class="btn btn--primary" href="/worldbuilder">Visit WORLDBUILDER</a>
+      <a class="btn btn--primary" href="/products">See the plug-ins</a>
       <a class="btn" href="/support">Contact us</a>
     </div>
     <SignupForm id="about-signup" />
