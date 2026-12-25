@@ -41,7 +41,7 @@ const schema = {
 };
 ---
 <BaseLayout title="WORLDBUILDER" description={description} realm="scifi" schema={schema}>
-  <!-- Hero -->
+  {/* Hero */}
   <section class="wb-hero wrap-wide" aria-labelledby="wb-title">
     <div class="wb-hero__text">
       <div class="wb-hero__mark">
@@ -69,7 +69,7 @@ const schema = {
     </div>
   </section>
 
-  <!-- Intro -->
+  {/* Intro */}
   <section class="wb-intro wrap reveal" aria-labelledby="intro-title">
     <p class="eyebrow">How it works</p>
     <h2 id="intro-title">Start with the place.</h2>
@@ -86,12 +86,12 @@ const schema = {
     </dl>
   </section>
 
-  <!-- Places -->
+  {/* Places */}
   <section id="places" class="wb-places wrap-wide" aria-labelledby="places-title">
     <div class="wb-section-head">
       <p class="eyebrow">The Places</p>
       <h2 id="places-title">{PLACE_COUNT} places to score.</h2>
-      <p class="muted">Each Place is an ensemble of six instruments with three Characters that change its patterns, harmony and sound. Press play to hear one.</p>
+      <p class="muted">Each Place is an ensemble of six instruments with three Characters that change its patterns, harmony and sound.</p>
     </div>
 
     <fieldset class="wb-filter" data-place-filter>
@@ -112,14 +112,13 @@ const schema = {
           </div>
           <p class="place__line">{p.line}</p>
           <p class="place__chars"><span class="visually-hidden">Characters: </span>{p.characters.join(' · ')}</p>
-          <AudioPlayer compact quiet src={`/audio/${p.demo}.mp3`} title={`${p.name} demo (placeholder)`} duration={14} />
+          {p.demo && <AudioPlayer compact quiet src={`/audio/${p.demo}.mp3`} title={`${p.name} demo`} />}
         </li>
       ))}
     </ul>
-    <p class="wb-note">Demos are placeholders for now.</p>
   </section>
 
-  <!-- Features -->
+  {/* Features */}
   <section class="wb-features wrap-wide reveal" aria-labelledby="features-title">
     <div class="wb-section-head">
       <p class="eyebrow">Inside</p>
@@ -136,7 +135,7 @@ const schema = {
     </ul>
   </section>
 
-  <!-- Screenshots -->
+  {/* Screenshots */}
   <section class="wb-shots wrap-wide reveal" aria-labelledby="shots-title">
     <div class="wb-section-head">
       <p class="eyebrow">Screenshots</p>
@@ -152,7 +151,7 @@ const schema = {
 
   <div class="wrap-wide"><Ornament label="Specifications" /></div>
 
-  <!-- Requirements + Pricing -->
+  {/* Requirements + Pricing */}
   <section class="wb-specs wrap-wide" aria-labelledby="req-title">
     <div>
       <h2 id="req-title" class="wb-h2-sm">System requirements</h2>
@@ -173,14 +172,14 @@ const schema = {
     </div>
   </section>
 
-  <!-- FAQ -->
+  {/* FAQ */}
   <section class="wb-faq wrap reveal" aria-labelledby="faq-title">
     <h2 id="faq-title" class="wb-h2-sm">Questions</h2>
     <Faq items={FAQ} />
     <p class="wb-note">More answers on the <a href="/support">support page</a>.</p>
   </section>
 
-  <!-- Closing CTA -->
+  {/* Closing CTA */}
   <section class="wb-final wrap reveal" aria-labelledby="final-title">
     <TinyPlanet size={96} />
     <h2 id="final-title">Where will you go first?</h2>

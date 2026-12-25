@@ -21,7 +21,7 @@ This list grows as each page is built.
 ## Media
 - [ ] `TODO(audio)`: replace `public/audio/placeholder-01…04.mp3` (synthesised tones) with real demos, then regenerate waveform peaks (`npm run audio:placeholders` shows how; adapt it to the real files).
 - [x] A sample of every instrument (91, about 20 seconds each) on the VACANCY, LIGHT SEEKER and DUNGEON CRAWLER pages: `public/audio/samples/`, listed in `src/data/samples.json`, played by `SampleButton`. To replace one, swap the MP3 and keep its file name.
-- [ ] `TODO(audio)`: WORLDBUILDER's 26 Places still cycle four placeholder tones.
+- [ ] `TODO(audio)`: a demo for each of WORLDBUILDER's 26 Places. Set `demo` on a Place in `src/data/worldbuilder.ts` and its player appears.
 - [ ] `TODO(images)`: the painted atmosphere scenes (`src/assets/art/atmosphere-*.webp`) now only stand in on About (the maker's photo) and the 404 page.
 - [x] Open Graph images (1200×630) for home and the three product pages, from the product art (`npm run og`). Other pages use `default.jpg` (the logo).
 
@@ -33,7 +33,6 @@ This list grows as each page is built.
 - [ ] Decide: the brief said 27 Places; the plugin has 26 (the 27th icon is the empty slot). The site says 26.
 
 ## About page (`src/pages/about.astro`)
-- [ ] `TODO(copy)`: the story, and who makes it, in your own words. Your name is left as `[your name]` on purpose.
 - [ ] `TODO(images)`: a photograph of the maker or the recording space (a painted forest stands in).
 - [ ] `TODO(copy)`: anything more to say about LJP Records.
 
@@ -52,10 +51,10 @@ This list grows as each page is built.
 ## Support, account and legal
 - [ ] `TODO(copy)`: confirm every support answer (`src/pages/support.astro`): installer steps, activations per licence, moving a licence, offline activation steps, refund policy, reply time. The Activation and Offline activation sections stay hidden until `STORE.enabled` is true.
 - [ ] `TODO(moonbase)`: embed the customer portal on /account (`mountAccountPortal` in `src/scripts/store.ts`).
-- [ ] `TODO(legal)`: have a lawyer review the six legal pages (`src/pages/legal/`): Terms, Privacy, Cookies, Refunds, EULA, Licences. They are full drafts now, still marked "DRAFT – to be replaced after legal review". Update Privacy and Cookies when analytics, the newsletter and Moonbase are connected.
+- [x] The six legal pages (`src/pages/legal/`) are reviewed and final (2026-12-25). When the text of one changes, change `UPDATED` in `src/components/LegalPage.astro`. Update Privacy and Cookies when analytics, the newsletter or the store change.
 - [ ] `TODO(legal)`: the business mailing address (`mailingAddress` in `src/config/site.ts`). Ontario's Consumer Protection Act asks online sellers to show it before a sale. It appears on Terms and Support once filled in.
-- [ ] `TODO(legal)`: confirm the refund policy (drafted as 14 days, no questions asked, in `src/pages/legal/refunds.astro`, the support page and the WORLDBUILDER FAQ).
-- [ ] `TODO(legal)`: EULA: the number of computers per licence (drafted as [three]) and the update promise (drafted as free updates within a major version).
+- [x] Refunds: 14 days, no questions asked.
+- [x] EULA: three computers per licence, free updates within a major version.
 - [ ] `TODO(moonbase)`: before the store opens, confirm whether Moonbase is merchant of record, what it collects, and which cookies its storefront sets. Link its privacy policy from Privacy. If it sets cookies that are not strictly necessary, list them on /legal/cookies and ask for consent before they are set (no banner is needed today: the site sets none).
 
 ## Copy

@@ -156,7 +156,7 @@ const vacancy: ProductDetail = {
   },
   extra: {
     title: 'Twenty instruments',
-    lede: 'Most of them play the developer’s own recordings, matched in level in every room.',
+    lede: 'Most of them play our own recordings, matched in level in every room.',
     listen: 'Press one to hear it. All twenty play the same tune, from our song “the pool is closing soon”.',
     chips: ['Forgotten Piano', 'Faded Synth', 'Glass Memories', 'Empty Choir', 'Lost Music Box', 'Hollow Drone', 'Old Guitar', 'Faded Strings', 'Hallway Pizzicato', 'Toy Piano', 'Lounge E-Piano', 'Elevator Vibraphone', 'Mall Chimes', 'Solo Voice', 'Distant Radio', 'Cassette Strings', 'Arcade Lead', 'Basement Bass', 'Warped Organ', 'Bowed Glass'],
   },
@@ -215,7 +215,7 @@ const light: ProductDetail = {
     title: 'Uplifting, shimmering, majestic.',
     paras: [
       'LIGHT SEEKER is the bright twin of DUNGEON CRAWLER. Its places are sky castles and crystal palaces, blossom meadows and golden cathedrals, each with an instrument of its own.',
-      'The brass and woodwinds are real recordings, shaped into LIGHT SEEKER’s own sound, and the guitar, kalimba, violin and soft pad are the developer’s own. Each space has a signature: a rising shimmer on the Cloud Steps, colours split across the stereo field in the Prism Hall, echoes soaring a fifth higher from the Sky Harbour.',
+      'The brass and woodwinds are real recordings, shaped into LIGHT SEEKER’s own sound, and the guitar, kalimba, violin and soft pad are our own. Each space has a signature: a rising shimmer on the Cloud Steps, colours split across the stereo field in the Prism Hall, echoes soaring a fifth higher from the Sky Harbour.',
     ],
   },
   gallery: {
@@ -328,7 +328,7 @@ const dungeon: ProductDetail = {
     })),
   },
   features: [
-    { title: 'An instrument for every place', body: 'Forty instruments, each with five controls of its own, the sustain pedal, pitch bend and mod wheel. Many play the developer’s own recordings: guitar, violin, kalimba, banjo, djembes, piano and voice.' },
+    { title: 'An instrument for every place', body: 'Forty instruments, each with five controls of its own, the sustain pedal, pitch bend and mod wheel. Many play our own recordings: guitar, violin, kalimba, banjo, djembes, piano and voice.' },
     { title: 'Signature effects', body: 'Every place has one effect no other place uses, from ringing iron bars to a reverse swell in the Graveyard.' },
     { title: 'Smooth travel and journeys', body: 'Move between places instantly, over seconds or in tempo, level-matched and click-free. Journeys follow a route over bars; roaming wanders a location by itself.' },
     { title: 'Effects and MIX', body: 'One roller sets how much of the place you hear, from nearly dry to stronger than designed. The MIX panel trims reverb, echoes, modulation and atmosphere when several tracks share a song.' },

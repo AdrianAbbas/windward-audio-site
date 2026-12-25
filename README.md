@@ -42,10 +42,10 @@ Then open <http://localhost:4321/styleguide>.
 | `/dungeon-crawler` | dungeon | DUNGEON CRAWLER and DUNGEON CRAWLER FX: forty places in a dark realm, with Warmth, Grit, Air and Mono |
 | `/worldbuilder` | sci-fi (fantasy touches) | In development: the 26 Places, features, screenshots, requirements, FAQ. No price or store buttons yet |
 | `/thanks` | house | Where the sign-up lands without JavaScript (not indexed) |
-| `/about` | fantasy (candlelit) | The story, who makes it, sounds recorded by hand, LJP Records |
+| `/about` | fantasy (candlelit) | The story, who we are, sounds recorded by hand, LJP Records |
 | `/support` | house | Installation, activation, offline activation, refunds, requirements, contact |
 | `/account` | house | Placeholder for the Moonbase customer portal (not indexed) |
-| `/legal/terms`, `/legal/privacy`, `/legal/cookies`, `/legal/refunds`, `/legal/eula`, `/legal/licences` | house | Full drafts, marked "DRAFT – to be replaced after legal review" |
+| `/legal/terms`, `/legal/privacy`, `/legal/cookies`, `/legal/refunds`, `/legal/eula`, `/legal/licences` | house | Terms, Privacy, Cookies, Refunds, EULA, Licences |
 | `/404` | threshold | "This place doesn't exist… yet." |
 | `/styleguide` | house | Internal design reference (not linked, not indexed) |
 

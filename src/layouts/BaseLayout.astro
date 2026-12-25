@@ -47,7 +47,7 @@ const ogUrl = new URL(ogImage, Astro.site);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
-    <!-- Brand ink (--brand-ink), the same on every page -->
+    {/* Brand ink (--brand-ink), the same on every page */}
     <meta name="theme-color" content="#120E24" />
     <link rel="icon" href="/brand/icon/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -72,12 +72,12 @@ const ogUrl = new URL(ogImage, Astro.site);
 
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
 
-    <!--
+    {/*
       ANALYTICS (TODO(analytics)): no trackers, no cookies.
       When you've chosen a privacy-friendly, cookieless provider
       (e.g. Plausible, Fathom, or Cloudflare Web Analytics), paste its single
       script tag here and update /legal/privacy to name it.
-    -->
+    */}
 
   </head>
   <body data-realm={realm}>

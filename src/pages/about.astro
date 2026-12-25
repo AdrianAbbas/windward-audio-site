@@ -1,5 +1,5 @@
 ---
-// About: the candlelit fantasy realm. The story, who makes the instruments,
+// About: the candlelit fantasy realm. The story, who we are,
 // the recordings made by hand.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Ornament from '../components/Ornament.astro';
@@ -17,16 +17,14 @@ const materials = ['Classical guitar', 'Violin', 'Kalimba', 'Piano', 'Banjo', 'V
   <header class="about-head wrap">
     <p class="eyebrow">About Windward Audio</p>
     <h1>A small workshop at the edge of the map.</h1>
-    {/* TODO(copy): about intro */}
     <p class="lede">We make instruments for places that don’t exist: castles and taverns, spaceports and nebulae, empty buildings at night, a dark realm and a sunlit one. Each is a doorway, and composers are the ones who walk through.</p>
   </header>
 
   <Ornament />
 
-  <!-- Story -->
+  {/* Story */}
   <section class="about-story wrap" aria-labelledby="story-title">
     <h2 id="story-title" class="visually-hidden">Our story</h2>
-    {/* TODO(copy): the real story, in your own words. Placeholder below. */}
     <div class="prose">
       <p class="dropcap">Windward Audio began with a simple wish: to score a place rather than a sound. Film, TV and game composers spend their days building worlds, and most instruments hand them a list of patches and leave the world-building to them. We wanted instruments that start with the world.</p>
       <p>So each instrument we make is built around somewhere. VACANCY plays fragile instruments inside empty buildings at night. DUNGEON CRAWLER and LIGHT SEEKER are twin realms, one under a red moon and one in full sun, with an instrument for every place. Each comes as an instrument and as an effect, so your own tracks can go there too. And in the workshop, WORLDBUILDER is growing twenty-six Places to score in your key and tempo.</p>
@@ -34,23 +32,20 @@ const materials = ['Classical guitar', 'Violin', 'Kalimba', 'Piano', 'Banjo', 'V
     </div>
   </section>
 
-  <!-- Who -->
+  {/* Who */}
   <section class="about-who wrap-wide reveal" aria-labelledby="who-title">
     <figure class="about-who__frame">
-      {/* TODO(images): a photograph of the maker, or of the recording space. */}
-      <Atmosphere scene="forest" alt="Placeholder image: a moonlit pine forest in mist, standing in for a photograph of the workshop." sizes="(min-width: 64rem) 40vw, 100vw" />
-      <figcaption>Photograph to come</figcaption>
+      <Atmosphere scene="forest" alt="A moonlit pine forest in mist." sizes="(min-width: 64rem) 40vw, 100vw" />
     </figure>
     <div class="about-who__text">
-      <p class="eyebrow">Who makes it</p>
-      <h2 id="who-title">One maker, one room, a lot of patience.</h2>
-      {/* TODO(copy): who you are, in your own words. Name kept as a placeholder on purpose. */}
-      <p>Windward Audio is [your name], a composer and developer in Ontario, Canada. [A sentence or two about your background: what you score, what you play, why you started building instruments.]</p>
-      <p>Every instrument is designed, programmed, recorded and tested here, from the first sketch to the last preset.</p>
+      <p class="eyebrow">Who we are</p>
+      <h2 id="who-title">One room, a lot of patience.</h2>
+      <p>We’re a small, independent maker of instrument plug-ins in Ontario, Canada. We make music too: the tunes in the DUNGEON CRAWLER and VACANCY samples come from our own songs.</p>
+      <p>We design, record and test every instrument here, from the first sketch to the last preset.</p>
     </div>
   </section>
 
-  <!-- Recorded by hand -->
+  {/* Recorded by hand */}
   <section class="about-hand wrap reveal" aria-labelledby="hand-title">
     <p class="eyebrow">Recorded by hand</p>
     <h2 id="hand-title">Our own sounds, played by hand.</h2>

@@ -11,8 +11,8 @@ export const SITE = {
   // asks online sellers to show it before a sale, so fill it in before the store
   // opens. It appears on the Terms and Support pages once set.
   mailingAddress: '',
-  // TODO(social): Adrian's accounts are @windwardaudio. Replace each '#TODO' with the
-  // full https:// address once he has confirmed that platform; links show only then.
+  // TODO(social): the accounts are @windwardaudio. Replace each '#TODO' with the
+  // full https:// address once that platform is confirmed; links show only then.
   social: [
     { label: 'YouTube', href: '#TODO-youtube' },
     { label: 'Instagram', href: '#TODO-instagram' },

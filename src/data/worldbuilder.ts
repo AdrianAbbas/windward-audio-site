@@ -18,8 +18,8 @@ export interface Place {
   line: string;
   /** Its three Characters. */
   characters: [string, string, string];
-  /** Placeholder demo file in /public/audio, also the peaks key. */
-  demo: string;
+  /** Demo file in /public/audio, without .mp3. A Place shows a player once it has one. */
+  demo?: string;
 }
 
 const P = (name: string, group: Group, characters: [string, string, string], line: string) => ({ name, group, characters, line });
@@ -54,8 +54,7 @@ const list = [
   P('Nebula', 'scifi', ['Drift', 'Stellar Nursery', 'Void'], 'Vast evolving pads, cosmic wind, star bells, stardust and solar flares.'),
 ];
 
-// TODO(audio): a real demo per Place. Until then the four placeholder tones are cycled.
-export const PLACES: Place[] = list.map((p, i) => ({ ...p, demo: `placeholder-0${(i % 4) + 1}` }));
+export const PLACES: Place[] = list;
 export const PLACE_COUNT = PLACES.length;
 
 // TODO(copy): feature wording (facts follow the plugin's README).

@@ -10,7 +10,7 @@ const tour = tourFor(slug), pieces = piecesFor(slug), pairs = pairsFor(slug);
   <section id="listen" class="listen wrap-wide reveal" aria-labelledby="listen-title">
     <div class="listen__head">
       <h2 id="listen-title">Listen</h2>
-      <p class="muted">Every instrument you hear is {name}, with nothing added but levels, light EQ and a limiter. The tunes were written with AI and played by the plug-in.</p>
+      <p class="muted">Every instrument you hear is {name}, with nothing added but levels, light EQ and a limiter.</p>
       <p><a href="#instruments">Hear every instrument on its own</a></p>
     </div>
     {tour && <div class="listen__tour"><AudioPlayer src={tour.file} title={tour.title} caption={tour.caption} duration={tour.duration} wave={tour.peaks} /></div>}
