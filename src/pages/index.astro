@@ -108,8 +108,8 @@ const points = (i: number) => LINEUP[i].features.slice(0, 3).map((f) => f.title)
 
   <Bundles />
 
-  <section id="notify" class="signup-section wrap reveal" aria-label="Get notified at launch">
-    <SignupForm id="home-signup" />
+  <section id="notify" class="signup-section wrap reveal" aria-label="Email list">
+    {allLive ? <SignupForm id="home-signup" heading="Hear about new plug-ins." text="A short email when something new comes out. No spam, and you can leave at any time." /> : <SignupForm id="home-signup" />}
   </section>
 
   <section class="workshop wrap-wide reveal" aria-labelledby="workshop-title">

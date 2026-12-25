@@ -1,0 +1,44 @@
+---
+// Ten Empty Rooms: the free ambience pack. The files are made by
+// VACANCY itself (no notes played), so they carry no third-party audio.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SignupForm from '../components/SignupForm.astro';
+import AudioPlayer from '../components/AudioPlayer.astro';
+import rooms from '../data/rooms.json';
+const pack = rooms as { zip: string; size: string; rooms: { name: string; line: string; file: string; duration: number; peaks: number[] }[] };
+---
+<BaseLayout
+  title="Ten Empty Rooms, free"
+  description="A free pack of ten looping room sounds: an empty hospital, a mall, an indoor pool and seven more. Free for games, videos and music."
+  realm="vacancy"
+>
+  <header class="free-head wrap">
+    <p class="eyebrow">Free ambience pack</p>
+    <h1>Ten Empty Rooms</h1>
+    <p class="lede">Ten empty buildings with nobody in them. 75 seconds each, and they loop. Use them in games, videos and music, commercial or not. You don’t need to credit us. Please don’t resell the files as they are.</p>
+    <p class="free-head__cta"><a class="btn btn--primary" href={pack.zip} download>Download the pack</a> <span class="muted">{pack.size}, OGG, 48 kHz stereo</span></p>
+    <p class="muted">They’re quiet on purpose. Turn them up in your project if you need to.</p>
+  </header>
+
+  <section class="wrap-wide free-list" aria-labelledby="rooms-title">
+    <h2 id="rooms-title">Listen first</h2>
+    <div class="free-list__grid">
+      {pack.rooms.map((r) => <AudioPlayer src={r.file} title={r.name} caption={r.line} duration={r.duration} wave={r.peaks} />)}
+    </div>
+    <p class="muted">Every room comes from <a href="/vacancy">VACANCY</a>, our plug-in that plays worn instruments inside these same buildings.</p>
+  </section>
+
+  <section id="notify" class="wrap free-signup" aria-label="Get notified at launch">
+    <SignupForm id="free-signup" heading="Want to hear when VACANCY is out?" text="One short email when it comes out for Mac and Windows. No spam, and you can leave at any time." checked={['vacancy']} />
+  </section>
+</BaseLayout>
+
+<style>
+  .free-head { display: grid; gap: var(--space-s); padding-block: clamp(3rem, 9svh, 6rem) var(--space-xl); }
+  .free-head > * { margin: 0; }
+  .free-head__cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-s); }
+  .free-list { display: grid; gap: var(--space-m); margin-bottom: var(--space-2xl); }
+  .free-list h2 { font-size: var(--step-2); }
+  .free-list__grid { display: grid; gap: var(--space-s); grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+  .free-signup { margin-bottom: var(--space-2xl); padding: var(--space-xl) clamp(1.25rem, 4vw, 3rem); border: 1px solid var(--line-strong); }
+</style>

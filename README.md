@@ -112,23 +112,20 @@ npm run build
 npx wrangler pages deploy dist --project-name windward-audio-site
 ```
 
-## Enabling Moonbase
+## Opening the store
 
-Payments, licence keys and downloads will run through Moonbase's embedded storefront. Everything is prepared but switched off.
+Moonbase hosts checkout, downloads and customer accounts; the site only links to its pages. Everything is in `src/config/store.ts`:
 
-1. **Config**: in `src/config/store.ts`, set `moonbaseAccountUrl` and the product IDs (VACANCY, LIGHT SEEKER, DUNGEON CRAWLER; WORLDBUILDER later).
-2. **Script**: in `src/layouts/BaseLayout.astro`, uncomment
-   `<script type="module" src="https://assets.moonbase.sh/storefront/moonbase.js"></script>`
-   (move it out of the HTML comment it sits in).
-3. **Switch on**: set `enabled: true` in `src/config/store.ts`.
-4. **Check the API**: `src/scripts/store.ts` calls `Moonbase.add_to_cart(productId)` and `Moonbase.checkout()`. Confirm those names and arguments against Moonbase's storefront documentation and adjust them there if needed. It is the only file that talks to Moonbase.
-5. **Customer portal**: the `/account` page holds the placeholder where the Moonbase customer portal will be embedded.
+1. Check the Moonbase account is out of demo mode and the installers are uploaded to each product's Releases.
+2. Set `launchOffer.endsOn` to the last day of the launch price, and the SAME end date on each discount in Moonbase.
+3. Set `onSale: true` for each product that is ready, and `windows: 'ready'` once its Windows installer is uploaded.
+4. Set `enabled: true`. Prices, Buy and trial buttons, bundles, the account link and the activation help all appear.
 
-While the store is off, store buttons show a polite "The store opens soon" note instead. The Activation and Offline activation answers on `/support` appear only once `STORE.enabled` is true.
+A bundle goes on sale by itself once every plug-in in it is on sale. To close the store, set `enabled: false`.
 
-### Releasing a product
+## Sound demos
 
-Each product has one entry in `src/config/store.ts`. Set its `onSale: true` and, everywhere on the site, its status changes from "Coming soon" to "Available now" and its page shows a Buy button (with its `price`). Check the `price` (marked `TODO(price)`) first, re-run `npm run og` so the share image's status line matches (it says "Coming soon · Mac and Windows"), and switch Moonbase on as above so Buy actually sells.
+`node scripts/import-demos.mjs <folder>` copies the MP3s and writes `src/data/demos.json`. The free room pack lives in `public/downloads/` and `src/data/rooms.json` (page: `/free`).
 
 ## Sign-up
 

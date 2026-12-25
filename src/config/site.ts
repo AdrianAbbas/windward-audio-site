@@ -5,17 +5,18 @@ export const SITE = {
   legalName: 'LJP RECORDS INC.',
   tagline: "Instruments for places that don't exist.",
   url: 'https://windwardaudio.ca',
-  supportEmail: 'general@windwardaudio.ca',
+  supportEmail: 'support@windwardaudio.ca',
   location: 'Ontario, Canada',
   // TODO(legal): the business mailing address. Ontario's Consumer Protection Act
   // asks online sellers to show it before a sale, so fill it in before the store
   // opens. It appears on the Terms and Support pages once set.
   mailingAddress: '',
-  // TODO(social): replace with real profile URLs (or remove entries we don't use).
+  // TODO(social): Adrian's accounts are @windwardaudio. Replace each '#TODO' with the
+  // full https:// address once he has confirmed that platform; links show only then.
   social: [
     { label: 'YouTube', href: '#TODO-youtube' },
     { label: 'Instagram', href: '#TODO-instagram' },
-    { label: 'Bluesky', href: '#TODO-bluesky' },
+    { label: 'TikTok', href: '#TODO-tiktok' },
   ],
 } as const;
 
