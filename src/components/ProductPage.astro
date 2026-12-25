@@ -7,6 +7,7 @@ import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SignupForm from './SignupForm.astro';
 import ProductCard from './ProductCard.astro';
+import SampleButton from './SampleButton.astro';
 import Faq from './Faq.astro';
 import BuyButton from './store/BuyButton.astro';
 import { SITE } from '../config/site';
@@ -50,6 +51,7 @@ const schema = {
         {status.onSale
           ? <BuyButton product={p.storeKey} />
           : <a class="btn btn--primary" href="#notify">Get notified at launch</a>}
+        <a class="btn" href="#instruments">Hear the instruments</a>
       </div>
     </div>
   </section>
@@ -91,10 +93,11 @@ const schema = {
     </div>
   </section>
 
-  <section class="pp-worlds wrap-wide reveal" aria-labelledby="worlds-title">
+  <section id={p.worlds.listen && 'instruments'} class="pp-worlds wrap-wide reveal" aria-labelledby="worlds-title">
     <div class="pp-head">
       <h2 id="worlds-title" class="pp-h2">{p.worlds.title}</h2>
       <p class="muted">{p.worlds.lede}</p>
+      {p.worlds.listen && <p>{p.worlds.listen}</p>}
     </div>
     <ul class="pp-worlds__grid" role="list">
       {p.worlds.groups.map((g) => (
@@ -102,7 +105,9 @@ const schema = {
           <h3>{g.name}</h3>
           {g.note && <p class="pp-world__note">{g.note}</p>}
           <ul role="list" class="pp-world__items">
-            {g.items.map((i) => <li><span>{i.name}</span>{i.detail && <span class="pp-world__detail">{i.detail}</span>}</li>)}
+            {g.items.map((i) => p.worlds.listen && i.detail
+              ? <li class="pp-world__sample"><SampleButton slug={p.slug} place={i.name} instrument={i.detail} /></li>
+              : <li><span>{i.name}</span>{i.detail && <span class="pp-world__detail">{i.detail}</span>}</li>)}
           </ul>
           {g.footer && <p class="pp-world__footer"><span class="visually-hidden">Instruments: </span>{g.footer}</p>}
         </li>
@@ -111,10 +116,11 @@ const schema = {
   </section>
 
   {p.extra && (
-    <section class="pp-extra wrap-wide reveal" aria-labelledby="extra-title">
+    <section id="instruments" class="pp-extra wrap-wide reveal" aria-labelledby="extra-title">
       <h2 id="extra-title" class="pp-h2">{p.extra.title}</h2>
       <p class="muted">{p.extra.lede}</p>
-      <ul class="pp-chips" role="list">{p.extra.chips.map((c) => <li>{c}</li>)}</ul>
+      <p>{p.extra.listen}</p>
+      <ul class="pp-chips" role="list">{p.extra.chips.map((c) => <li><SampleButton slug={p.slug} instrument={c} /></li>)}</ul>
     </section>
   )}
 
@@ -224,13 +230,14 @@ const schema = {
   .pp-world__note { font-size: var(--step--1); color: var(--ink-muted); font-style: italic; }
   .pp-world__items { list-style: none; padding: 0; margin: var(--space-3xs) 0 0; display: grid; gap: 0.3rem; font-size: var(--step--1); }
   .pp-world__items li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-xs); border-top: 1px solid var(--line); padding-top: 0.3rem; }
+  .pp-world__items .pp-world__sample { padding-top: 0; }
   .pp-world__detail { color: var(--accent-text); }
   .pp-world__footer { font-size: var(--step--1); color: var(--accent-text); border-top: 1px solid var(--line-strong); padding-top: var(--space-2xs); margin-top: var(--space-3xs); }
 
   .pp-extra { padding-block: var(--space-xl); display: grid; gap: var(--space-xs); }
   .pp-extra .pp-h2 { margin-bottom: 0; }
   .pp-chips { list-style: none; padding: 0; margin: var(--space-s) 0 0; display: flex; flex-wrap: wrap; gap: var(--space-2xs); }
-  .pp-chips li { padding: 0.35em 0.8em; border: 1px solid var(--line-strong); font-size: var(--step--1); }
+  .pp-chips li { display: flex; font-size: var(--step--1); }
   :global([data-realm='vacancy']) .pp-chips li { font-family: var(--font-mono); font-size: var(--step--2); letter-spacing: 0.08em; text-transform: uppercase; }
 
   .pp-spotlight { padding-block: var(--space-2xl); }

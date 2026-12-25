@@ -1,0 +1,65 @@
+---
+// A row or chip that plays one instrument's sample (src/data/samples.json).
+// Nothing loads until it is pressed; one sample plays at a time (src/scripts/samples.ts).
+import samples from '../data/samples.json';
+
+interface Props {
+  /** Product slug, e.g. "dungeon-crawler". */
+  slug: string;
+  /** Instrument name, exactly as in samples.json. */
+  instrument: string;
+  /** The place it belongs to. Shown above the instrument in a row; leave out for a chip. */
+  place?: string;
+}
+const { slug, instrument, place } = Astro.props;
+const sample = (samples as Record<string, Record<string, { src: string; duration: number }>>)[slug]?.[instrument.replaceAll('’', "'")];
+if (!sample) throw new Error(`No sample for ${instrument} (${slug}) in src/data/samples.json`);
+---
+<button type="button" class:list={['smp', place ? 'smp--row' : 'smp--chip']} data-sample={sample.src} data-state="idle" aria-pressed="false">
+  <span class="smp__icon" aria-hidden="true">
+    <svg class="smp__play" viewBox="0 0 16 16"><path d="M4.5 2.8v10.4L13 8z" fill="currentColor" /></svg>
+    <svg class="smp__pause" viewBox="0 0 16 16"><path d="M4 3h2.6v10H4zM9.4 3H12v10H9.4z" fill="currentColor" /></svg>
+    <span class="smp__spin"></span>
+  </span>
+  <span class="smp__text">
+    {place && <span class="smp__place">{place}</span>}
+    <span class="smp__name">{instrument}</span>
+  </span>
+  <span class="visually-hidden" data-sample-hint>, play sample</span>
+  <span class="smp__bar" aria-hidden="true"></span>
+</button>
+
+<script>
+  import '../scripts/samples';
+</script>
+
+<style>
+  .smp {
+    --progress: 0;
+    position: relative; display: inline-flex; align-items: center; gap: 0.6em; margin: 0; text-align: left;
+    font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--ink); background: transparent; border: 0; border-radius: 0; cursor: pointer;
+    transition: background-color var(--dur-quick) var(--ease-out);
+  }
+  .smp:hover, .smp[data-state='playing'], .smp[data-state='loading'], .smp[data-state='paused'] { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+  .smp--row { width: 100%; min-height: 3rem; padding: 0.4rem 0.35rem; }
+  .smp--chip { min-height: 2.75rem; padding: 0.35em 0.95em 0.35em 0.6em; border: 1px solid var(--line-strong); }
+  .smp--chip:hover { border-color: var(--ink); }
+
+  .smp__icon { flex: none; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border: 1px solid var(--line-strong); border-radius: 50%; color: var(--ink); }
+  .smp__icon > * { grid-area: 1 / 1; width: 0.75rem; height: 0.75rem; }
+  .smp--chip .smp__icon { width: 1.5rem; height: 1.5rem; }
+  .smp:hover .smp__icon { border-color: var(--ink); }
+  .smp[data-state='playing'] .smp__icon, .smp[data-state='loading'] .smp__icon { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+  .smp__pause, .smp__spin { display: none; }
+  .smp[data-state='playing'] .smp__play, .smp[data-state='loading'] .smp__play { display: none; }
+  .smp[data-state='playing'] .smp__pause { display: block; }
+  .smp__spin { border: 1.5px solid currentColor; border-right-color: transparent; border-radius: 50%; }
+  .smp[data-state='loading'] .smp__spin { display: block; animation: smp-spin 0.9s linear infinite; }
+  @keyframes smp-spin { to { transform: rotate(1turn); } }
+
+  .smp__text { min-width: 0; display: grid; line-height: 1.3; }
+  .smp--row .smp__name { color: var(--accent-text); }
+  .smp[data-state='error'] { opacity: 0.55; cursor: not-allowed; }
+
+  .smp__bar { position: absolute; inset: auto 0 0; height: 2px; background: var(--accent-text); transform: scaleX(var(--progress)); transform-origin: 0 50%; }
+</style>

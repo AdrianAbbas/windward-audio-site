@@ -58,8 +58,10 @@ export interface ProductDetail extends Product {
   intro: { title: string; paras: string[] };
   /** hero: the page's first picture (also the card's); scenes: places; interfaces: the plug-ins' own windows. */
   gallery: { hero: Shot; scenes: Shot[]; interfaces: Shot[] };
-  worlds: { title: string; lede: string; groups: WorldGroup[] };
-  extra?: { title: string; lede: string; chips: string[] };
+  /** listen: shown when every place has a sample of its instrument (src/data/samples.json); each place is then a play button. */
+  worlds: { title: string; lede: string; listen?: string; groups: WorldGroup[] };
+  /** chips: instruments, each a play button for its sample. */
+  extra?: { title: string; lede: string; listen: string; chips: string[] };
   spotlight?: { title: string; lede: string; image: Shot; points: { name: string; body: string }[]; footer?: string };
   features: { title: string; body: string }[];
   requirements: [string, string][];
@@ -151,6 +153,7 @@ const vacancy: ProductDetail = {
   extra: {
     title: 'Twenty instruments',
     lede: 'Most of them play the developer’s own recordings, matched in level in every room.',
+    listen: 'Press one to hear it. All twenty play the same tune, from our song “the pool is closing soon”.',
     chips: ['Forgotten Piano', 'Faded Synth', 'Glass Memories', 'Empty Choir', 'Lost Music Box', 'Hollow Drone', 'Old Guitar', 'Faded Strings', 'Hallway Pizzicato', 'Toy Piano', 'Lounge E-Piano', 'Elevator Vibraphone', 'Mall Chimes', 'Solo Voice', 'Distant Radio', 'Cassette Strings', 'Arcade Lead', 'Basement Bass', 'Warped Organ', 'Bowed Glass'],
   },
   features: [
@@ -226,6 +229,7 @@ const light: ProductDetail = {
   worlds: {
     title: `Ten locations, ${lightCount} places.`,
     lede: 'Each location is a family; each place has an instrument of its own, good on its own and in its space.',
+    listen: `Press a place to hear its instrument. All ${lightCount} play the same tune.`,
     groups: lightLocations.map(([name, family, places]) => ({
       name, note: family, items: places.map(([p, inst]) => ({ name: p, detail: inst })),
     })),
@@ -314,8 +318,9 @@ const dungeon: ProductDetail = {
   worlds: {
     title: 'Ten locations, forty places.',
     lede: 'Each location is a family of instruments; each place inside it has its own.',
+    listen: 'Press a place to hear its instrument. All forty play the same tune, from one of our dark fantasy songs.',
     groups: dungeonLocations.map(([name, family, places, instruments]) => ({
-      name, note: family, items: places.map((p) => ({ name: p })), footer: instruments,
+      name, note: family, items: places.map((p, i) => ({ name: p, detail: instruments.split(' · ')[i] })),
     })),
   },
   features: [
