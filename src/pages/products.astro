@@ -3,24 +3,30 @@
 // realm, then WORLDBUILDER, in development.
 import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Price from '../components/store/Price.astro';
+import Bundles from '../components/store/Bundles.astro';
+import BuyButton from '../components/store/BuyButton.astro';
+import { STORE } from '../config/store';
 import { LINEUP, WORLDBUILDER_CARD, statusOf } from '../data/products';
 import shotWorld from '../assets/screens/worldbuilder-world-1x.webp';
 import { PLACE_COUNT } from '../data/worldbuilder';
+const live = LINEUP.filter((p) => statusOf(p).onSale).length;
+const winReady = LINEUP.every((p) => (STORE.products[p.storeKey].windows as string) === 'ready');
 ---
 <BaseLayout
   title="Plug-ins"
-  description="VACANCY, LIGHT SEEKER and DUNGEON CRAWLER: three instrument and effect plug-ins (AU and VST3) from Windward Audio, coming soon for Mac and Windows."
+  description="VACANCY, LIGHT SEEKER and DUNGEON CRAWLER: three instrument and effect plug-ins (AU and VST3) from Windward Audio, for Mac and Windows."
   realm="house"
 >
   <header class="products-head wrap-wide">
     <p class="eyebrow">Plug-ins</p>
     <h1>Every instrument is a place.</h1>
     {/* TODO(copy): products intro */}
-    <p class="lede">Three worlds, each an instrument and an effect: play the place, or send your own tracks into it. Finished on the Mac (AU and VST3, Apple Silicon and Intel), with Windows on its way.</p>
+    <p class="lede">Three worlds, each an instrument and an effect: play the place, or send your own tracks into it. {winReady ? 'AU and VST3 on the Mac (Apple Silicon and Intel), VST3 on Windows.' : 'Finished on the Mac (AU and VST3, Apple Silicon and Intel), with Windows on its way.'}</p>
   </header>
 
   <section class="wrap-wide lineup" aria-labelledby="lineup-title">
-    <h2 id="lineup-title" class="section-label">Coming soon · Mac and Windows</h2>
+    <h2 id="lineup-title" class="section-label">{live === 0 ? 'Coming soon · Mac and Windows' : 'The plug-ins'}</h2>
     <div class="lineup__list">
       {LINEUP.map((p, i) => {
         const status = statusOf(p);
@@ -35,8 +41,10 @@ import { PLACE_COUNT } from '../data/worldbuilder';
               <p class="product__line">{p.tagline}</p>
               <p class="muted">{p.summary}</p>
               <p class="product__status">{status.label} · {status.platforms}</p>
+              {status.onSale && <Price price={STORE.products[p.storeKey].price} launchPrice={STORE.products[p.storeKey].launchPrice} />}
               <div class="product__ctas">
                 <a class="btn btn--primary" href={`/${p.slug}`}>Explore {p.name}</a>
+                {status.onSale && <BuyButton product={p.storeKey} variant="secondary" />}
               </div>
             </div>
           </article>
@@ -44,6 +52,8 @@ import { PLACE_COUNT } from '../data/worldbuilder';
       })}
     </div>
   </section>
+
+  <Bundles />
 
   <section class="wrap-wide workshop" aria-labelledby="workshop-title">
     <h2 id="workshop-title" class="section-label">In development</h2>

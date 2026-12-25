@@ -1,0 +1,38 @@
+---
+// Bundles whose every plug-in is on sale. Savings are worked out from the
+// prices being charged now, never typed in.
+import Price from './Price.astro';
+import { bundlesOnSale, bundleUrl, formatPrice, launchOffer, STORE, type ProductKey } from '../../config/store';
+interface Props { contains?: ProductKey; heading?: string }
+const { contains, heading = 'Get more than one' } = Astro.props;
+const bundles = bundlesOnSale().filter((b) => !contains || (b.contains as readonly string[]).includes(contains));
+const offer = launchOffer();
+const cost = (x: { price: number; launchPrice: number }) => (offer ? x.launchPrice : x.price);
+const saving = (b: (typeof bundles)[number]) => b.contains.reduce((n, k) => n + cost(STORE.products[k]), 0) - cost(b);
+---
+{bundles.length > 0 && (
+  <section class="bundles wrap-wide reveal" aria-labelledby="bundles-title">
+    <h2 id="bundles-title" class="bundles__title">{heading}</h2>
+    <ul class="bundles__grid" role="list">
+      {bundles.map((b) => (
+        <li class="bundle">
+          <h3>{b.name}</h3>
+          <p>{b.line}</p>
+          <Price price={b.price} launchPrice={b.launchPrice} />
+          {saving(b) > 0 && <p class="muted bundle__save">{formatPrice(saving(b))} less than buying them one by one.</p>}
+          <p><a class="btn btn--primary" href={bundleUrl(b.key)} data-buy={b.id}>Buy the {b.name.replace(/^Windward /, '')}</a></p>
+        </li>
+      ))}
+    </ul>
+    <p class="muted">Own one already? Sign in at checkout and you pay only for the ones you’re missing.</p>
+  </section>
+)}
+
+<style>
+  .bundles { margin-block: var(--space-2xl); display: grid; gap: var(--space-m); }
+  .bundles__title { font-size: var(--step-3); }
+  .bundles__grid { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-m); grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+  .bundle { display: grid; gap: var(--space-xs); align-content: start; padding: var(--space-m); border: 1px solid var(--line-strong); }
+  .bundle > * { margin: 0; }
+  .bundle__save { font-size: var(--step--1); }
+</style>

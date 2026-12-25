@@ -12,19 +12,21 @@ interface Props {
   caption?: string;
   /** Key into src/data/audio-peaks.json. Omit for a plain progress bar. */
   peaks?: keyof typeof peaksData;
+  /** Waveform peaks given directly (0 to 1), used by the real demos. */
+  wave?: number[];
   /** Seconds. Taken from the peaks file when available. */
   duration?: number;
   compact?: boolean;
   /** Hide the visible title (it stays in the button's accessible name). */
   quiet?: boolean;
 }
-const { src, title, caption, peaks, compact = false, quiet = false } = Astro.props;
+const { src, title, caption, peaks, wave, compact = false, quiet = false } = Astro.props;
 const data = peaks ? peaksData[peaks] : undefined;
 const duration = Astro.props.duration ?? data?.duration ?? 0;
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
 const BAR = 4;
-const bars = data?.peaks ?? [];
+const bars = wave ?? data?.peaks ?? [];
 const waveWidth = bars.length * BAR;
 const waveBars = bars.map((p, i) => {
   const h = Math.max(2, p * 34);

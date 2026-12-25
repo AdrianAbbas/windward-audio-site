@@ -1,18 +1,7 @@
 ---
-// "Buy" goes straight to checkout with the product in the cart.
-import StoreButton from './StoreButton.astro';
-import { STORE, formatPrice, type ProductKey } from '../../config/store';
-
-interface Props { product?: ProductKey; showPrice?: boolean; label?: string; variant?: 'primary' | 'secondary' }
-const { product = 'worldbuilder', showPrice = true, label = 'Buy', variant = 'primary' } = Astro.props;
-const p = STORE.products[product];
-const intro = 'introPrice' in p ? p.introPrice : undefined;
+// "Buy" opens the product's checkout page at Moonbase.
+import { STORE, buyUrl, type ProductKey } from '../../config/store';
+interface Props { product: ProductKey; label?: string; variant?: 'primary' | 'secondary' }
+const { product, label = 'Buy', variant = 'primary' } = Astro.props;
 ---
-<StoreButton action="checkout" product={product} variant={variant}>
-  <span>{label} {p.name}</span>
-  {showPrice && (
-    <span class="btn__price">
-      {formatPrice(intro ?? p.price)}
-    </span>
-  )}
-</StoreButton>
+<a class:list={['btn', variant === 'primary' && 'btn--primary']} href={buyUrl(product)} data-buy={STORE.products[product].id}>{label} {STORE.products[product].name}</a>

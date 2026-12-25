@@ -1,0 +1,37 @@
+---
+// A price. During a dated launch offer it shows the launch price, when it ends
+// and what the price is after that. When the date passes, the browser swaps to
+// the normal price even if the site hasn't been rebuilt.
+import { formatPrice, launchOffer } from '../../config/store';
+interface Props { price: number; launchPrice: number; big?: boolean }
+const { price, launchPrice, big = false } = Astro.props;
+const offer = launchPrice < price ? launchOffer() : null;
+---
+<p class:list={['price', { 'price--big': big }]} data-offer-ends={offer?.endsOn}>
+  {offer ? (
+    <>
+      <span data-offer-on><strong class="price__now">{formatPrice(launchPrice)}</strong> <span class="price__note">launch price until {offer.label}, then {formatPrice(price)}</span></span>
+      <span data-offer-off hidden><strong class="price__now">{formatPrice(price)}</strong></span>
+    </>
+  ) : <strong class="price__now">{formatPrice(price)}</strong>}
+</p>
+
+<script>
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  document.addEventListener('astro:page-load', apply);
+  apply();
+  function apply() {
+    document.querySelectorAll<HTMLElement>('[data-offer-ends]').forEach((el) => {
+      const over = today > (el.dataset.offerEnds ?? '9999');
+      el.querySelector<HTMLElement>('[data-offer-on]')!.hidden = over;
+      el.querySelector<HTMLElement>('[data-offer-off]')!.hidden = !over;
+    });
+  }
+</script>
+
+<style>
+  .price { margin: 0; }
+  .price__now { font-size: var(--step-1); font-variant-numeric: tabular-nums; }
+  .price--big .price__now { font-size: var(--step-3); }
+  .price__note { font-size: var(--step--1); color: var(--ink-muted); }
+</style>

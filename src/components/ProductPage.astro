@@ -9,14 +9,22 @@ import SignupForm from './SignupForm.astro';
 import ProductCard from './ProductCard.astro';
 import Faq from './Faq.astro';
 import BuyButton from './store/BuyButton.astro';
+import TrialButton from './store/TrialButton.astro';
+import Price from './store/Price.astro';
+import Bundles from './store/Bundles.astro';
+import Listen from './Listen.astro';
 import { SITE } from '../config/site';
-import { STORE } from '../config/store';
+import { STORE, buyUrl, launchOffer } from '../config/store';
+import { demosFor } from '../data/demos';
 import { PRODUCTS, statusOf, type ProductDetail } from '../data/products';
 
 interface Props { product: ProductDetail }
 const { product: p } = Astro.props;
 const { hero, scenes, interfaces } = p.gallery;
 const status = statusOf(p);
+const item = STORE.products[p.storeKey];
+const offer = launchOffer();
+const hasAudio = demosFor(p.slug).length > 0;
 const others = PRODUCTS.filter((o) => o.slug !== p.slug);
 const url = new URL(`/${p.slug}`, SITE.url).href;
 const schema = {
@@ -31,7 +39,7 @@ const schema = {
   image: new URL(`/og/${p.slug}.jpg`, SITE.url).href,
   publisher: { '@type': 'Organization', name: SITE.name, legalName: SITE.legalName, url: SITE.url },
   ...(status.onSale && {
-    offers: { '@type': 'Offer', price: String(STORE.products[p.storeKey].price), priceCurrency: STORE.currency, url },
+    offers: { '@type': 'Offer', price: String(offer ? item.launchPrice : item.price), priceCurrency: STORE.currency, url: buyUrl(p.storeKey), availability: 'https://schema.org/InStock', ...(offer && { priceValidUntil: offer.endsOn }) },
   }),
 };
 ---
@@ -47,14 +55,26 @@ const schema = {
       <p class="lede">{p.lede}</p>
       <div class="pp-status">
         <span class="pp-status__badge">{status.label} · {status.platforms}</span>
-        {status.onSale
-          ? <BuyButton product={p.storeKey} />
-          : <a class="btn btn--primary" href="#notify">Get notified at launch</a>}
+        {status.onSale ? (
+          <>
+            <BuyButton product={p.storeKey} />
+            <TrialButton product={p.storeKey} />
+          </>
+        ) : <a class="btn btn--primary" href="#notify">Get notified at launch</a>}
+        {hasAudio && <a class="btn" href="#listen">Listen</a>}
       </div>
+      {status.onSale && (
+        <div class="pp-price">
+          <Price price={item.price} launchPrice={item.launchPrice} big />
+          <p class="muted">The instrument and the effect, on up to {STORE.computersPerLicence} of your computers. Pay once. Tax is added at checkout where it applies. 14-day refund.</p>
+        </div>
+      )}
     </div>
   </section>
 
-<section class="pp-intro wrap-wide reveal" aria-labelledby="intro-title">
+  <Listen slug={p.slug} name={p.name} />
+
+  <section class="pp-intro wrap-wide reveal" aria-labelledby="intro-title">
     <div class="pp-intro__text">
       <h2 id="intro-title">{p.intro.title}</h2>
       {p.intro.paras.map((t) => <p>{t}</p>)}
@@ -147,7 +167,7 @@ const schema = {
   <section class="pp-specs wrap-wide reveal" aria-labelledby="specs-title">
     <h2 id="specs-title" class="pp-h2">Requirements</h2>
     <dl class="pp-req">{p.requirements.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-    <p class="muted pp-note">Finished and signed for Mac. The Windows version is in progress.</p>
+    {!status.onSale && <p class="muted pp-note">Finished and signed for Mac. The Windows version is in progress.</p>}
   </section>
 
   <section class="pp-faq wrap reveal" aria-labelledby="faq-title">
@@ -156,9 +176,13 @@ const schema = {
     <p class="muted pp-note">More answers on the <a href="/support">support page</a>.</p>
   </section>
 
-  <section id="notify" class="pp-notify wrap reveal" aria-label="Get notified at launch">
-    <SignupForm id={`${p.slug}-signup`} heading={`Get notified when ${p.name} is out.`} text="One short email when it comes out for Mac and Windows. No spam, and you can leave at any time." checked={[p.slug]} />
-  </section>
+  {status.onSale && <Bundles contains={p.storeKey} heading={`${p.name} in a bundle`} />}
+
+  {!status.onSale && (
+    <section id="notify" class="pp-notify wrap reveal" aria-label="Get notified at launch">
+      <SignupForm id={`${p.slug}-signup`} heading={`Get notified when ${p.name} is out.`} text="One short email when it comes out for Mac and Windows. No spam, and you can leave at any time." checked={[p.slug]} />
+    </section>
+  )}
 
   <section class="pp-more wrap-wide" aria-labelledby="more-title">
     <h2 id="more-title" class="pp-h2">More from Windward</h2>
@@ -259,6 +283,8 @@ const schema = {
   .pp-req dd { margin: 0; font-size: var(--step--1); }
   .pp-note { margin-top: var(--space-s); font-size: var(--step--1); }
 
+  .pp-price { display: grid; gap: var(--space-2xs); max-width: 52ch; }
+  .pp-price p { margin: 0; }
   .pp-notify { margin-block: var(--space-xl); padding: var(--space-xl) clamp(1.25rem, 4vw, 3rem); border: 1px solid var(--line-strong); background: color-mix(in srgb, var(--surface) 85%, transparent); }
   .pp-more { padding-block: var(--space-xl) var(--space-3xl); }
   .pp-more__grid { display: grid; gap: var(--space-m); grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }

@@ -12,9 +12,13 @@ const req = LINEUP[0].requirements.slice(0, 3).map(([k, v]) => `<li><strong>${k}
 
 // TODO(copy): confirm every answer before launch. Installation steps follow
 // the plug-ins' own install notes (one signed installer per product, both
-// plug-ins listed under Windward Audio); activation, offline activation and
-// refunds depend on how Moonbase is set up.
-const allSections = [
+// plug-ins listed under Windward Audio); activation answers follow VACANCY 1.0.1's
+// licensing (its CHANGELOG and MANUAL_TEST).
+const sold = [STORE.products.vacancy, STORE.products.lightSeeker, STORE.products.dungeonCrawler];
+const ready = sold.filter((p) => (p.windows as string) === 'ready');
+const readyCount = ready.length, anyWindows = readyCount > 0, allWindows = readyCount === sold.length;
+const readyNames = ready.map((p) => p.name).join(' and ');
+const allSections: { id: string; title: string; items: [string, string][] }[] = [
   {
     id: 'installation',
     title: 'Installation',
@@ -24,6 +28,10 @@ const allSections = [
       ['How do I use the FX on a track in Logic Pro?', '<p>Click an empty Audio FX slot on the track and choose <strong>Audio Units → Windward Audio →</strong> the FX version (for example <strong>DUNGEON CRAWLER FX</strong>).</p>'],
       ['How do I open them in GarageBand?', '<p>For the instrument, create a Software Instrument track, open Smart Controls (B) → Plug-ins → the instrument slot, and choose <strong>Audio Units → Windward Audio →</strong> the plug-in. For the FX, select any track and choose an empty Audio Effect slot in the same Plug-ins area. Double-click the slot to open the window.</p>'],
       ['I see sliders instead of the plug-in’s window.', '<p>In the plug-in window’s view menu, switch from <strong>Controls</strong> to <strong>Editor</strong>.</p>'],
+      ...((anyWindows ? [
+        ['How do I install a plug-in on Windows?', '<p>Close your music app, unzip the download and run the installer (for example <strong>VACANCY Installer.exe</strong>). It puts both plug-ins, as VST3, in <strong>C:\\Program Files\\Common Files\\VST3</strong>. Open your music app and rescan plug-ins if they aren’t listed yet.</p>'],
+        ['Windows says “Windows protected your PC”. Is that normal?', '<p>Yes, for now. Windows shows this for new software until enough people have downloaded it. Our installers are signed: click <strong>More info</strong>, check that the publisher is <strong>LJP Records</strong>, then click <strong>Run anyway</strong>. If the publisher says anything else, or is missing, don’t run it, and write to us.</p>'],
+      ] : []) as [string, string][]),
       ['How do I uninstall it?', '<p>The Read Me that comes with the installer explains how, step by step.</p>'],
     ],
   },
@@ -31,16 +39,17 @@ const allSections = [
     id: 'activation',
     title: 'Activation',
     items: [
-      ['How do I activate my licence?', '<p>Open the plug-in, choose <strong>Activate</strong>, and sign in with the account you bought it with, or paste your licence key. Your key is also in <a href="/account">your account</a>. (TODO: confirm once Moonbase licensing is set up.)</p>'],
-      ['How many computers can I use it on?', '<p>TODO: the number of activations per licence.</p>'],
-      ['How do I move my licence to a new computer?', '<p>Deactivate it on the old computer first, from inside the plug-in or from <a href="/account">your account</a>, then activate on the new one. (TODO: confirm.)</p>'],
+      ['How do I activate my licence?', '<p>Open the plug-in and click <strong>Activate online</strong>. Your browser opens; sign in with the email you bought with, and the plug-in unlocks. One licence covers both the instrument and its FX.</p>'],
+      ['How does the free trial work?', `<p>Install the plug-in, open it and choose <strong>Start 7-day trial</strong>. It is the full plug-in and needs a free account, not a card. After ${STORE.trialDays} days your songs still open with every setting kept; the instrument goes silent and the effect passes your sound through unchanged until you activate it.</p>`],
+      ['How many computers can I use it on?', `<p>Up to ${STORE.computersPerLicence} that you own or control.</p>`],
+      ['How do I move my licence to a new computer?', '<p>On the old computer, open the plug-in, click the licence line at the top right and choose <strong>Deactivate</strong>. Then activate on the new one. If the old computer no longer works, write to us.</p>'],
     ],
   },
   {
     id: 'offline',
     title: 'Offline activation',
     items: [
-      ['My studio computer is offline. Can I still activate?', '<p>Yes. In the plug-in choose <strong>Activate offline</strong> to save an activation request file, carry it to a computer with internet, upload it in <a href="/account">your account</a>, and bring the licence file back. (TODO: confirm the exact steps with Moonbase’s offline activation.)</p>'],
+      ['My studio computer is offline. Can I still activate?', '<p>Yes. On the activation screen choose offline activation. The plug-in saves a small request file; take it to a computer with internet, upload it in <a href="/account">your account</a>, and bring the licence file back. An offline activation can only be released by us, so write to us before you retire that computer.</p>'],
     ],
   },
   {
@@ -56,10 +65,13 @@ const allSections = [
     title: 'System requirements',
     items: [
       ['What do I need to run them?', `<p>${list} have the same requirements:</p><ul>${req}</ul><p>Each product page lists them in full.</p>`],
-      ['Is there a Windows version?', '<p>It’s on its way: all three plug-ins are coming to Windows 10 and 11 (64-bit) as VST3. <a href="/#notify">Join the launch list</a> to hear when.</p>'],
+      ['Is there a Windows version?', allWindows
+        ? '<p>Yes. All three run on Windows 10 and 11 (64-bit) as VST3.</p>'
+        : `<p>${anyWindows ? `${readyNames} ${readyCount === 1 ? 'runs' : 'run'} on Windows 10 and 11 (64-bit) as VST3 now. The rest are on their way.` : 'It’s on its way: all three plug-ins are coming to Windows 10 and 11 (64-bit) as VST3.'} <a href="/#notify">Join the launch list</a> to hear when.</p>`],
+      ['Do they work in Pro Tools, or on Linux?', '<p>No. There is no AAX version for Pro Tools and no Linux version.</p>'],
     ],
   },
-] as const;
+];
 // Activation answers only make sense once licences exist: they appear when
 // the store is switched on (STORE.enabled in src/config/store.ts).
 const sections = allSections.filter((x) => STORE.enabled || !['activation', 'offline'].includes(x.id));

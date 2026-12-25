@@ -4,7 +4,7 @@
 // src/config/store.ts (`onSale`), one line per product.
 import type { ImageMetadata } from 'astro';
 import type { Realm } from '../config/site';
-import { availability, type ProductKey } from '../config/store';
+import { STORE, availability, formatPrice, launchOffer, type ProductKey } from '../config/store';
 
 import worldShot from '../assets/screens/worldbuilder-world-1x.webp';
 import vacancyHospital from '../assets/products/vacancy-hospital.webp';
@@ -73,21 +73,25 @@ export function statusOf(p: Product) {
 }
 
 // Every repo builds universal binaries (arm64 + x86_64) with a macOS 10.15 deployment target.
-const requirementsFor = (name: string): [string, string][] => [
+const winReady = (key: ProductKey) => (STORE.products[key].windows as string) === 'ready';
+const requirementsFor = (name: string, key: ProductKey): [string, string][] => [
   ['Mac', 'macOS 10.15 Catalina or later, on Apple Silicon or Intel'],
   ['Formats', 'Audio Unit (AU) and VST3. Signed and notarized by Apple'],
-  ['Windows', 'Windows 10 or 11 (64-bit), VST3: coming soon'],
+  ['Windows', winReady(key) ? 'Windows 10 or 11 (64-bit), VST3' : 'Windows 10 or 11 (64-bit), VST3: coming soon'],
   ['Hosts', 'Tested in Logic Pro and GarageBand; other AU and VST3 hosts too'],
   ['Download', `One installer for both plug-ins: ${name} and ${name} FX`],
 ];
 
-const faqWhen = (name: string): [string, string] => [
+const faqWhen = (name: string, key: ProductKey): [string, string] => availability(key).onSale ? [
+  `What does ${name} cost, and can I try it first?`,
+  `${launchOffer() ? `${formatPrice(STORE.products[key].launchPrice)} until ${launchOffer()!.label}, then ${formatPrice(STORE.products[key].price)}` : formatPrice(STORE.products[key].price)}, paid once, for the instrument and the effect on up to three of your computers. To try it, download the same installer, open the plug-in and choose Start 7-day trial. The trial is the full plug-in and needs a free account, not a card. When it ends your songs still open with every setting kept; the instrument goes silent and the effect passes your sound through unchanged until you activate it.`,
+] : [
   `When does ${name} come out, and what will it cost?`,
   `Soon. It is finished on the Mac, and the Windows version is in progress. The price isn’t set yet. Join the launch list on this page and we’ll send you one email when it’s out.`,
 ];
-const faqComputer: [string, string] = [
+const faqComputer = (key: ProductKey): [string, string] => [
   'Will it run on my computer?',
-  'On a Mac: macOS 10.15 Catalina or later, Apple Silicon or Intel, as an Audio Unit or VST3 plug-in in Logic Pro, GarageBand and other hosts. On Windows: a VST3 for Windows 10 and 11 (64-bit) is on its way.',
+  `On a Mac: macOS 10.15 Catalina or later, Apple Silicon or Intel, as an Audio Unit or VST3 plug-in in Logic Pro, GarageBand and other hosts. On Windows: a VST3 for Windows 10 and 11 (64-bit)${winReady(key) ? '' : ' is on its way'}. It does not come as AAX, so it will not load in Pro Tools.`,
 ];
 
 // ── VACANCY ───────────────────────────────────────────────────────────
@@ -163,13 +167,13 @@ const vacancy: ProductDetail = {
     { title: 'The viewfinder', body: 'Every place is a photographic scene that fills the window. Its lights flicker with the hum and swell with the notes; the controls sit on thin strips, like an old camcorder.' },
     { title: 'Light on your computer', body: 'Eco, Standard and High quality. You can also export a place’s ambience as a WAV file to use anywhere.' },
   ],
-  requirements: requirementsFor('VACANCY'),
+  requirements: requirementsFor('VACANCY', 'vacancy'),
   faq: [
     ['What is the difference between VACANCY and VACANCY FX?', 'VACANCY is an instrument: you play its twenty instruments from a keyboard or the piano roll. VACANCY FX is an effect: it puts any recorded or virtual track into the same ten places. One installer puts both on your computer.'],
     ['What does a place sound like when nothing is playing?', 'Almost nothing, on purpose: a hum, quiet room tone, and every minute or so a sound far away. Turn Activity down to 0 % for only the hum, or up for more.'],
-    faqComputer,
+    faqComputer('vacancy'),
     ['Can I move a song between a Mac and a PC?', 'Yes, once the Windows version is out. Songs and presets open on either with the same settings and sound.'],
-    faqWhen('VACANCY'),
+    faqWhen('VACANCY', 'vacancy'),
   ],
 };
 
@@ -240,13 +244,13 @@ const light: ProductDetail = {
     { title: 'A painted, sunlit world', body: 'A painterly map you zoom into, location by location, with a scene for every place. Search finds any instrument, place or preset.' },
     { title: 'Made for real sessions', body: 'Your own presets, A/B compare, undo and redo, window sizes, and an Eco quality setting for laptops.' },
   ],
-  requirements: requirementsFor('LIGHT SEEKER'),
+  requirements: requirementsFor('LIGHT SEEKER', 'lightSeeker'),
   faq: [
     ['What is the difference between LIGHT SEEKER and LIGHT SEEKER FX?', 'LIGHT SEEKER is an instrument: each place plays its own instrument from your keyboard or the piano roll. LIGHT SEEKER FX is an effect: it puts any track into the same places. One installer puts both on your computer.'],
     ['Can I play one instrument in a different place?', 'Yes. Turn on Lock instrument and travel: the instrument stays and only the space changes. Or pick any place’s instrument from the Instruments menu.'],
     ['How is it different from DUNGEON CRAWLER?', 'They are twins: the same kind of map and travel, the opposite mood. DUNGEON CRAWLER descends into a dark realm; LIGHT SEEKER rises into a sunlit one, with its own places, instruments and spaces.'],
-    faqComputer,
-    faqWhen('LIGHT SEEKER'),
+    faqComputer('lightSeeker'),
+    faqWhen('LIGHT SEEKER', 'lightSeeker'),
   ],
 };
 
@@ -328,13 +332,13 @@ const dungeon: ProductDetail = {
     { title: 'A painted world', body: 'The map and all forty places are painterly scenes. The view zooms in, mist drifts, embers rise, windows flicker and the moon’s glow breathes.' },
     { title: 'Presets for both', body: 'Every instrument in its own place, instruments somewhere unexpected (church bells in the Crystal Cavern), journeys, and dungeon synth sounds.' },
   ],
-  requirements: requirementsFor('DUNGEON CRAWLER'),
+  requirements: requirementsFor('DUNGEON CRAWLER', 'dungeonCrawler'),
   faq: [
     ['What is the difference between DUNGEON CRAWLER and DUNGEON CRAWLER FX?', 'DUNGEON CRAWLER is an instrument: each place plays its own instrument from your keyboard or the piano roll. DUNGEON CRAWLER FX is an effect: it puts any track into the same places. One installer puts both on your computer.'],
     ['Can I turn the tape sound off?', 'Yes. Warmth is on by default in the instrument and off in the effect. Set it to 0 % for the clean sound, or leave Warmth on and set Air to 0 % to keep the warmth without any hiss.'],
     ['Will it fill my mix with reverb?', 'It doesn’t have to. Turn the Effects roller down for less of the place, or use the MIX panel to trim the reverb and echoes on their own. Brass, strings and drums already send less to the reverb by default.'],
-    faqComputer,
-    faqWhen('DUNGEON CRAWLER'),
+    faqComputer('dungeonCrawler'),
+    faqWhen('DUNGEON CRAWLER', 'dungeonCrawler'),
   ],
 };
 

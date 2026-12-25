@@ -6,6 +6,11 @@
 import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SignupForm from '../components/SignupForm.astro';
+import AudioPlayer from '../components/AudioPlayer.astro';
+import Price from '../components/store/Price.astro';
+import Bundles from '../components/store/Bundles.astro';
+import { tourFor } from '../data/demos';
+import { STORE } from '../config/store';
 import { LINEUP, WORLDBUILDER_CARD, statusOf } from '../data/products';
 import { SITE } from '../config/site';
 import worldShot from '../assets/screens/worldbuilder-world-1x.webp';
@@ -20,25 +25,37 @@ const schema = {
   slogan: SITE.tagline,
   address: { '@type': 'PostalAddress', addressRegion: 'ON', addressCountry: 'CA' },
 };
+const live = LINEUP.filter((p) => statusOf(p).onSale);
+const allLive = live.length === LINEUP.length;
+const heroLine = live.length === 0 ? 'Coming soon for Mac and Windows' : allLive ? 'Out now' : `${live.map((p) => p.name).join(' and ')} out now`;
 // Three short points per plug-in for its band: the first three features.
 const points = (i: number) => LINEUP[i].features.slice(0, 3).map((f) => f.title);
 ---
 <BaseLayout
   title={SITE.name}
-  description="VACANCY, LIGHT SEEKER and DUNGEON CRAWLER: three instrument and effect plug-ins from Windward Audio, each a place that doesn't exist. AU and VST3, coming soon for Mac and Windows."
+  description="VACANCY, LIGHT SEEKER and DUNGEON CRAWLER: three instrument and effect plug-ins from Windward Audio, each a place that doesn't exist. AU and VST3 for Mac and Windows."
   realm="house"
   schema={schema}
   ogImage="/og/home.jpg"
 >
   <section class="home-hero" aria-labelledby="hero-title">
     <div class="home-hero__text wrap-wide">
-      <p class="eyebrow">Windward Audio · Coming soon for Mac and Windows</p>
+      <p class="eyebrow">Windward Audio · {heroLine}</p>
       <h1 id="hero-title" class="home-hero__line">Instruments for <em>places that don’t exist.</em></h1>
       {/* TODO(copy): hero sub-line */}
       <p class="home-hero__sub">Three new plug-ins, each an instrument and an effect. Play the place, or send your own tracks into it.</p>
       <div class="home-hero__ctas">
-        <a class="btn btn--primary" href="#notify">Get notified at launch</a>
-        <a class="btn" href="/products">See the plug-ins</a>
+        {live.length > 0 ? (
+          <>
+            <a class="btn btn--primary" href={live.length === 1 ? `/${live[0].slug}` : '/products'}>{live.length === 1 ? `Hear ${live[0].name}` : 'Hear the plug-ins'}</a>
+            <a class="btn" href="#notify">Join the list</a>
+          </>
+        ) : (
+          <>
+            <a class="btn btn--primary" href="#notify">Get notified at launch</a>
+            <a class="btn" href="/products">See the plug-ins</a>
+          </>
+        )}
       </div>
     </div>
 
@@ -61,6 +78,8 @@ const points = (i: number) => LINEUP[i].features.slice(0, 3).map((f) => f.title)
   {LINEUP.map((p, i) => {
     const status = statusOf(p);
     const ui = p.gallery.interfaces[0];
+    const tour = tourFor(p.slug);
+    const item = STORE.products[p.storeKey];
     return (
       <section id={p.slug} class:list={['band', { 'band--flip': i % 2 === 1 }]} data-realm={p.realm} aria-labelledby={`${p.slug}-title`}>
         <div class="band__inner wrap-wide reveal">
@@ -76,6 +95,8 @@ const points = (i: number) => LINEUP[i].features.slice(0, 3).map((f) => f.title)
               {points(i).map((t) => <li>{t}</li>)}
               <li>{p.editions.map((e) => e.name).join(' and ')} in one download</li>
             </ul>
+            {tour && <AudioPlayer src={tour.file} title={tour.title} caption={tour.caption} duration={tour.duration} wave={tour.peaks} />}
+            {status.onSale && <Price price={item.price} launchPrice={item.launchPrice} />}
             <div class="band__ctas">
               <a class="btn btn--primary" href={`/${p.slug}`}>Explore {p.name}</a>
             </div>
@@ -84,6 +105,8 @@ const points = (i: number) => LINEUP[i].features.slice(0, 3).map((f) => f.title)
       </section>
     );
   })}
+
+  <Bundles />
 
   <section id="notify" class="signup-section wrap reveal" aria-label="Get notified at launch">
     <SignupForm id="home-signup" />

@@ -8,8 +8,7 @@ import SiteNav from '../SiteNav.astro';
 import SiteFooter from '../SiteFooter.astro';
 import Atmosphere from '../art/Atmosphere.astro';
 import BuyButton from '../store/BuyButton.astro';
-import AddToCartButton from '../store/AddToCartButton.astro';
-import DownloadLiteButton from '../store/DownloadLiteButton.astro';
+import TrialButton from '../store/TrialButton.astro';
 
 interface Props {
   realm: 'fantasy' | 'scifi';
@@ -59,11 +58,10 @@ const f = realm === 'fantasy';
       <a class="btn" href="#top">Secondary</a>
       <a class="btn btn--ghost" href="#top">Ghost link</a>
     </div>
-    <p class="panel__note">Store buttons (Moonbase hook; clicking shows the "opens soon" note while the store is off):</p>
+    <p class="panel__note">Store buttons (plain links to the hosted Moonbase pages; shown on product pages only once a product is on sale):</p>
     <div class="row">
-      <BuyButton />
-      <AddToCartButton />
-      <DownloadLiteButton />
+      <BuyButton product="vacancy" />
+      <TrialButton product="vacancy" />
     </div>
 
     <h3 class="panel__label">Cards</h3>

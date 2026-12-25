@@ -1,0 +1,40 @@
+---
+// "Listen": the product's sound demos. Shown only when there are any.
+import AudioPlayer from './AudioPlayer.astro';
+import { tourFor, piecesFor, pairsFor } from '../data/demos';
+interface Props { slug: string; name: string }
+const { slug, name } = Astro.props;
+const tour = tourFor(slug), pieces = piecesFor(slug), pairs = pairsFor(slug);
+---
+{(tour || pieces.length > 0) && (
+  <section id="listen" class="listen wrap-wide reveal" aria-labelledby="listen-title">
+    <div class="listen__head">
+      <h2 id="listen-title">Listen</h2>
+      <p class="muted">Every instrument you hear is {name}. No other instruments, no outside effects; only level, light EQ and a limiter on the final mix.</p>
+    </div>
+    {tour && <div class="listen__tour"><AudioPlayer src={tour.file} title={tour.title} caption={tour.caption} duration={tour.duration} wave={tour.peaks} /></div>}
+    {pieces.length > 0 && <div class="listen__grid">{pieces.map((d) => <AudioPlayer src={d.file} title={d.title} caption={d.caption} duration={d.duration} wave={d.peaks} />)}</div>}
+    {pairs.length > 0 && (
+      <div class="listen__pairs">
+        <h3>{name} FX, before and after</h3>
+        {pairs.map((p) => (
+          <div class="listen__pair" role="group" aria-label={p.name}>
+            <AudioPlayer compact src={p.dry.file} title={p.dry.title} duration={p.dry.duration} wave={p.dry.peaks} />
+            <AudioPlayer compact src={p.wet.file} title={p.wet.title} duration={p.wet.duration} wave={p.wet.peaks} />
+          </div>
+        ))}
+      </div>
+    )}
+  </section>
+)}
+
+<style>
+  .listen { display: grid; gap: var(--space-m); margin-block: var(--space-xl) var(--space-2xl); }
+  .listen > :global(*) { min-width: 0; }
+  .listen__head { display: grid; gap: var(--space-2xs); max-width: 60ch; }
+  .listen__head h2 { font-size: var(--step-3); }
+  .listen__head p, .listen__pairs h3 { margin: 0; }
+  .listen__grid { display: grid; gap: var(--space-s); grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+  .listen__pairs { display: grid; gap: var(--space-s); margin-top: var(--space-s); }
+  .listen__pair { display: grid; gap: var(--space-2xs); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+</style>

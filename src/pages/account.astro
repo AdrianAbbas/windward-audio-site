@@ -1,8 +1,9 @@
 ---
-// Account: where the Moonbase customer portal will be embedded
-// (sign in, licence keys, downloads, offline activation).
+// Account: sends customers to the hosted Moonbase portal
+// (sign in, licences, downloads, offline activation).
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../config/site';
+import { STORE } from '../config/store';
 ---
 <BaseLayout
   title="Account"
@@ -17,32 +18,36 @@ import { SITE } from '../config/site';
       <p class="lede">Sign in to find your licence keys, download installers and activate offline.</p>
     </header>
 
-    {/* TODO(moonbase): the customer portal mounts here (see src/scripts/store.ts → mountAccountPortal). */}
-    <section class="portal" data-moonbase-account aria-live="polite" aria-label="Account portal">
+    <section class="portal" aria-label="Account portal">
       <div class="portal__placeholder">
         <svg class="portal__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
           <path d="M8 28V14.5a8 8 0 0 1 16 0V28" stroke="currentColor" stroke-width="1.2" />
           <path d="M3 28h26" stroke="currentColor" stroke-width="1.2" />
           <circle cx="20.5" cy="20" r="1" fill="currentColor" />
         </svg>
-        <h2>The account portal opens soon</h2>
-        <p class="muted">Customer accounts go live with the store. Until then, if you need a licence or a download, email <span class="nowrap">{SITE.supportEmail}</span>.</p>
+        {STORE.enabled ? (
+          <>
+            <h2>Your account lives at our store</h2>
+            <p class="muted">Sign in there with the email you bought with. It has your licences, downloads and computers.</p>
+            <p><a class="btn btn--primary" href={STORE.moonbaseAccountUrl}>Open my account</a></p>
+          </>
+        ) : (
+          <>
+            <h2>The account portal opens soon</h2>
+            <p class="muted">Customer accounts go live with the store. Until then, if you need a licence or a download, email <span class="nowrap">{SITE.supportEmail}</span>.</p>
+          </>
+        )}
       </div>
     </section>
 
     <ul class="account__help" role="list">
       <li><a href="/support#activation">Activating your licence</a></li>
       <li><a href="/support#offline">Offline activation</a></li>
-      <li><a href="/support#installation">Installing on a new Mac</a></li>
+      <li><a href="/support#installation">Installing on a new computer</a></li>
     </ul>
   </div>
 </BaseLayout>
 
-<script>
-  import { mountAccountPortal } from '../scripts/store';
-  const el = document.querySelector<HTMLElement>('[data-moonbase-account]');
-  if (el) mountAccountPortal(el);
-</script>
 
 <style>
   .account { padding-block: var(--space-2xl) var(--space-3xl); display: grid; gap: var(--space-xl); }

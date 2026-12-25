@@ -1,0 +1,7 @@
+---
+// The trial is the normal installer: it starts from inside the plug-in.
+import { STORE, downloadUrl, type ProductKey } from '../../config/store';
+interface Props { product: ProductKey }
+const { product } = Astro.props;
+---
+<a class="btn" href={downloadUrl(product)} data-trial={STORE.products[product].id}>Try it free for {STORE.trialDays} days</a>

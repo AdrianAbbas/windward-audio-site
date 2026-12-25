@@ -79,17 +79,6 @@ const ogUrl = new URL(ogImage, Astro.site);
       script tag here and update /legal/privacy to name it.
     -->
 
-    <!--
-      MOONBASE STOREFRONT (TODO(moonbase)): disabled until the store is set up.
-      To enable it:
-        1. Fill in src/config/store.ts (account URL + product IDs).
-        2. Uncomment the script tag below.
-        3. Set STORE.enabled = true in src/config/store.ts.
-      Buy / Add to cart / Download Lite buttons then call Moonbase through
-      src/scripts/store.ts. See README → "Enabling Moonbase".
-
-      <script type="module" src="https://assets.moonbase.sh/storefront/moonbase.js"></script>
-    -->
   </head>
   <body data-realm={realm}>
     <div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
