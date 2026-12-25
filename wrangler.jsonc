@@ -1,0 +1,11 @@
+{
+	// Cloudflare serves the built site as plain files. Without this file it tries to set
+	// the project up by itself on every push, and that step now fails for Astro.
+	"$schema": "https://unpkg.com/wrangler/config-schema.json",
+	"name": "windward-audio-site",
+	"compatibility_date": "2026-12-17",
+	"assets": {
+		"directory": "./dist",
+		"not_found_handling": "404-page"
+	}
+}
