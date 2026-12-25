@@ -1,0 +1,372 @@
+{
+ "dungeon-crawler": {
+  "Glass Marimba": {
+   "src": "/audio/samples/dungeon-crawler/glass-marimba.mp3",
+   "duration": 20.5
+  },
+  "Ancient Harp": {
+   "src": "/audio/samples/dungeon-crawler/ancient-harp.mp3",
+   "duration": 20.5
+  },
+  "Church Bells": {
+   "src": "/audio/samples/dungeon-crawler/church-bells.mp3",
+   "duration": 20.7
+  },
+  "Tuned Anvil": {
+   "src": "/audio/samples/dungeon-crawler/tuned-anvil.mp3",
+   "duration": 20.7
+  },
+  "Murky Reed": {
+   "src": "/audio/samples/dungeon-crawler/murky-reed.mp3",
+   "duration": 20.7
+  },
+  "Stone Marimba": {
+   "src": "/audio/samples/dungeon-crawler/stone-marimba.mp3",
+   "duration": 20.5
+  },
+  "Chamber Organ": {
+   "src": "/audio/samples/dungeon-crawler/chamber-organ.mp3",
+   "duration": 20.7
+  },
+  "Soft Choir": {
+   "src": "/audio/samples/dungeon-crawler/soft-choir.mp3",
+   "duration": 20.7
+  },
+  "Contrabass Pizzicato": {
+   "src": "/audio/samples/dungeon-crawler/contrabass-pizzicato.mp3",
+   "duration": 20.7
+  },
+  "Lute": {
+   "src": "/audio/samples/dungeon-crawler/lute.mp3",
+   "duration": 20.5
+  },
+  "Monk Chant": {
+   "src": "/audio/samples/dungeon-crawler/monk-chant.mp3",
+   "duration": 20.1
+  },
+  "Crystal Bells": {
+   "src": "/audio/samples/dungeon-crawler/crystal-bells.mp3",
+   "duration": 20.5
+  },
+  "Hoard Gong": {
+   "src": "/audio/samples/dungeon-crawler/hoard-gong.mp3",
+   "duration": 20.7
+  },
+  "Dwarven Chant": {
+   "src": "/audio/samples/dungeon-crawler/dwarven-chant.mp3",
+   "duration": 20.7
+  },
+  "Cello Drone-Lead": {
+   "src": "/audio/samples/dungeon-crawler/cello-drone-lead.mp3",
+   "duration": 20.7
+  },
+  "Doom Brass & Choir": {
+   "src": "/audio/samples/dungeon-crawler/doom-brass-choir.mp3",
+   "duration": 20.7
+  },
+  "Shepherd's Flute": {
+   "src": "/audio/samples/dungeon-crawler/shepherds-flute.mp3",
+   "duration": 20.7
+  },
+  "Wooden Flute": {
+   "src": "/audio/samples/dungeon-crawler/wooden-flute.mp3",
+   "duration": 20.7
+  },
+  "Ice Glockenspiel": {
+   "src": "/audio/samples/dungeon-crawler/ice-glockenspiel.mp3",
+   "duration": 20.5
+  },
+  "Dark Choir Pad": {
+   "src": "/audio/samples/dungeon-crawler/dark-choir-pad.mp3",
+   "duration": 20.4
+  },
+  "Ghost Violin": {
+   "src": "/audio/samples/dungeon-crawler/ghost-violin.mp3",
+   "duration": 20.7
+  },
+  "Brass Fanfare": {
+   "src": "/audio/samples/dungeon-crawler/brass-fanfare.mp3",
+   "duration": 20.7
+  },
+  "Clavichord": {
+   "src": "/audio/samples/dungeon-crawler/clavichord.mp3",
+   "duration": 20.5
+  },
+  "Fiddle": {
+   "src": "/audio/samples/dungeon-crawler/fiddle.mp3",
+   "duration": 20.7
+  },
+  "Tolling Bell & Organ": {
+   "src": "/audio/samples/dungeon-crawler/tolling-bell-organ.mp3",
+   "duration": 20.7
+  },
+  "Detuned Banjo": {
+   "src": "/audio/samples/dungeon-crawler/detuned-banjo.mp3",
+   "duration": 20.5
+  },
+  "War Drums": {
+   "src": "/audio/samples/dungeon-crawler/war-drums.mp3",
+   "duration": 20.5
+  },
+  "Pipe Organ": {
+   "src": "/audio/samples/dungeon-crawler/pipe-organ.mp3",
+   "duration": 20.7
+  },
+  "Celestial Pad": {
+   "src": "/audio/samples/dungeon-crawler/celestial-pad.mp3",
+   "duration": 20.7
+  },
+  "Cello Harmonics": {
+   "src": "/audio/samples/dungeon-crawler/cello-harmonics.mp3",
+   "duration": 20.7
+  },
+  "Iron Chains": {
+   "src": "/audio/samples/dungeon-crawler/iron-chains.mp3",
+   "duration": 20.7
+  },
+  "Harpsichord Arpeggio": {
+   "src": "/audio/samples/dungeon-crawler/harpsichord-arpeggio.mp3",
+   "duration": 20.5
+  },
+  "Drowned Bells": {
+   "src": "/audio/samples/dungeon-crawler/drowned-bells.mp3",
+   "duration": 20.7
+  },
+  "Weary Guitar": {
+   "src": "/audio/samples/dungeon-crawler/weary-guitar.mp3",
+   "duration": 20.5
+  },
+  "Royal Strings": {
+   "src": "/audio/samples/dungeon-crawler/royal-strings.mp3",
+   "duration": 20.7
+  },
+  "Heroic Horn": {
+   "src": "/audio/samples/dungeon-crawler/heroic-horn.mp3",
+   "duration": 20.7
+  },
+  "Golden Celesta": {
+   "src": "/audio/samples/dungeon-crawler/golden-celesta.mp3",
+   "duration": 20.5
+  },
+  "Water Kalimba": {
+   "src": "/audio/samples/dungeon-crawler/water-kalimba.mp3",
+   "duration": 20.7
+  },
+  "Tin Whistle": {
+   "src": "/audio/samples/dungeon-crawler/tin-whistle.mp3",
+   "duration": 20.7
+  },
+  "Music Box": {
+   "src": "/audio/samples/dungeon-crawler/music-box.mp3",
+   "duration": 20.5
+  }
+ },
+ "light-seeker": {
+  "Wind Chimes and Bells": {
+   "src": "/audio/samples/light-seeker/wind-chimes-and-bells.mp3",
+   "duration": 20.0
+  },
+  "Bouncy Kalimba": {
+   "src": "/audio/samples/light-seeker/bouncy-kalimba.mp3",
+   "duration": 20.0
+  },
+  "Radiant Choir": {
+   "src": "/audio/samples/light-seeker/radiant-choir.mp3",
+   "duration": 20.2
+  },
+  "Cloud Pad": {
+   "src": "/audio/samples/light-seeker/cloud-pad.mp3",
+   "duration": 20.2
+  },
+  "Rising Harp Glissando": {
+   "src": "/audio/samples/light-seeker/rising-harp-glissando.mp3",
+   "duration": 20.0
+  },
+  "Celesta": {
+   "src": "/audio/samples/light-seeker/celesta.mp3",
+   "duration": 20.0
+  },
+  "Heroic Horns": {
+   "src": "/audio/samples/light-seeker/heroic-horns.mp3",
+   "duration": 20.2
+  },
+  "Fairy Harp": {
+   "src": "/audio/samples/light-seeker/fairy-harp.mp3",
+   "duration": 20.0
+  },
+  "Twinkling Glockenspiel": {
+   "src": "/audio/samples/light-seeker/twinkling-glockenspiel.mp3",
+   "duration": 20.0
+  },
+  "Music Box": {
+   "src": "/audio/samples/light-seeker/music-box.mp3",
+   "duration": 20.0
+  },
+  "Fanfare Trumpets": {
+   "src": "/audio/samples/light-seeker/fanfare-trumpets.mp3",
+   "duration": 20.2
+  },
+  "Warm Strings": {
+   "src": "/audio/samples/light-seeker/warm-strings.mp3",
+   "duration": 20.2
+  },
+  "Shimmering Strings": {
+   "src": "/audio/samples/light-seeker/shimmering-strings.mp3",
+   "duration": 20.2
+  },
+  "Elven Lyre": {
+   "src": "/audio/samples/light-seeker/elven-lyre.mp3",
+   "duration": 20.0
+  },
+  "Harpsichord": {
+   "src": "/audio/samples/light-seeker/harpsichord.mp3",
+   "duration": 20.0
+  },
+  "Glass Harmonica Pad": {
+   "src": "/audio/samples/light-seeker/glass-harmonica-pad.mp3",
+   "duration": 20.2
+  },
+  "Glass Harp": {
+   "src": "/audio/samples/light-seeker/glass-harp.mp3",
+   "duration": 20.0
+  },
+  "Bouncy Pizzicato": {
+   "src": "/audio/samples/light-seeker/bouncy-pizzicato.mp3",
+   "duration": 20.0
+  },
+  "Grand Organ": {
+   "src": "/audio/samples/light-seeker/grand-organ.mp3",
+   "duration": 20.2
+  },
+  "Crystal Bells": {
+   "src": "/audio/samples/light-seeker/crystal-bells.mp3",
+   "duration": 20.0
+  },
+  "Concert Harp": {
+   "src": "/audio/samples/light-seeker/concert-harp.mp3",
+   "duration": 20.0
+  },
+  "Angelic Choir": {
+   "src": "/audio/samples/light-seeker/angelic-choir.mp3",
+   "duration": 20.2
+  },
+  "Shimmering Pluck": {
+   "src": "/audio/samples/light-seeker/shimmering-pluck.mp3",
+   "duration": 20.0
+  },
+  "Soaring Horn": {
+   "src": "/audio/samples/light-seeker/soaring-horn.mp3",
+   "duration": 20.2
+  },
+  "Celesta and Harp": {
+   "src": "/audio/samples/light-seeker/celesta-and-harp.mp3",
+   "duration": 20.0
+  },
+  "Airy Flute": {
+   "src": "/audio/samples/light-seeker/airy-flute.mp3",
+   "duration": 20.2
+  },
+  "Epic Choir and Brass": {
+   "src": "/audio/samples/light-seeker/epic-choir-and-brass.mp3",
+   "duration": 20.2
+  },
+  "Warm Acoustic Guitar": {
+   "src": "/audio/samples/light-seeker/warm-acoustic-guitar.mp3",
+   "duration": 20.0
+  },
+  "Orchestral Chord Pad": {
+   "src": "/audio/samples/light-seeker/orchestral-chord-pad.mp3",
+   "duration": 20.2
+  },
+  "Pastoral Oboe": {
+   "src": "/audio/samples/light-seeker/pastoral-oboe.mp3",
+   "duration": 20.2
+  },
+  "Breathy Wind Flute": {
+   "src": "/audio/samples/light-seeker/breathy-wind-flute.mp3",
+   "duration": 20.2
+  }
+ },
+ "vacancy": {
+  "Arcade Lead": {
+   "src": "/audio/samples/vacancy/arcade-lead.mp3",
+   "duration": 23.0
+  },
+  "Basement Bass": {
+   "src": "/audio/samples/vacancy/basement-bass.mp3",
+   "duration": 23.0
+  },
+  "Bowed Glass": {
+   "src": "/audio/samples/vacancy/bowed-glass.mp3",
+   "duration": 23.2
+  },
+  "Cassette Strings": {
+   "src": "/audio/samples/vacancy/cassette-strings.mp3",
+   "duration": 23.2
+  },
+  "Distant Radio": {
+   "src": "/audio/samples/vacancy/distant-radio.mp3",
+   "duration": 23.2
+  },
+  "Elevator Vibraphone": {
+   "src": "/audio/samples/vacancy/elevator-vibraphone.mp3",
+   "duration": 23.0
+  },
+  "Empty Choir": {
+   "src": "/audio/samples/vacancy/empty-choir.mp3",
+   "duration": 23.1
+  },
+  "Faded Strings": {
+   "src": "/audio/samples/vacancy/faded-strings.mp3",
+   "duration": 23.2
+  },
+  "Faded Synth": {
+   "src": "/audio/samples/vacancy/faded-synth.mp3",
+   "duration": 23.2
+  },
+  "Forgotten Piano": {
+   "src": "/audio/samples/vacancy/forgotten-piano.mp3",
+   "duration": 23.0
+  },
+  "Glass Memories": {
+   "src": "/audio/samples/vacancy/glass-memories.mp3",
+   "duration": 23.0
+  },
+  "Hallway Pizzicato": {
+   "src": "/audio/samples/vacancy/hallway-pizzicato.mp3",
+   "duration": 23.0
+  },
+  "Hollow Drone": {
+   "src": "/audio/samples/vacancy/hollow-drone.mp3",
+   "duration": 23.2
+  },
+  "Lost Music Box": {
+   "src": "/audio/samples/vacancy/lost-music-box.mp3",
+   "duration": 23.0
+  },
+  "Lounge E-Piano": {
+   "src": "/audio/samples/vacancy/lounge-e-piano.mp3",
+   "duration": 23.0
+  },
+  "Mall Chimes": {
+   "src": "/audio/samples/vacancy/mall-chimes.mp3",
+   "duration": 23.0
+  },
+  "Old Guitar": {
+   "src": "/audio/samples/vacancy/old-guitar.mp3",
+   "duration": 23.0
+  },
+  "Solo Voice": {
+   "src": "/audio/samples/vacancy/solo-voice.mp3",
+   "duration": 23.2
+  },
+  "Toy Piano": {
+   "src": "/audio/samples/vacancy/toy-piano.mp3",
+   "duration": 23.0
+  },
+  "Warped Organ": {
+   "src": "/audio/samples/vacancy/warped-organ.mp3",
+   "duration": 23.2
+  }
+ }
+}

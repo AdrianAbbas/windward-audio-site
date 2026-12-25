@@ -20,7 +20,8 @@ This list grows as each page is built.
 
 ## Media
 - [ ] `TODO(audio)`: replace `public/audio/placeholder-01…04.mp3` (synthesised tones) with real demos, then regenerate waveform peaks (`npm run audio:placeholders` shows how; adapt it to the real files).
-- [ ] `TODO(audio)`: audio demos for VACANCY, LIGHT SEEKER and DUNGEON CRAWLER (their pages have none yet; `AudioPlayer` is ready). WORLDBUILDER's 26 Places still cycle four placeholder tones.
+- [x] A sample of every instrument (91, about 20 seconds each) on the VACANCY, LIGHT SEEKER and DUNGEON CRAWLER pages: `public/audio/samples/`, listed in `src/data/samples.json`, played by `SampleButton`. To replace one, swap the MP3 and keep its file name.
+- [ ] `TODO(audio)`: WORLDBUILDER's 26 Places still cycle four placeholder tones.
 - [ ] `TODO(images)`: the painted atmosphere scenes (`src/assets/art/atmosphere-*.webp`) now only stand in on About (the maker's photo) and the 404 page.
 - [x] Open Graph images (1200×630) for home and the three product pages, from the product art (`npm run og`). Other pages use `default.jpg` (the logo).
 
